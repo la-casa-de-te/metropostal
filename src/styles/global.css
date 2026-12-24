@@ -1,0 +1,117 @@
+:root {
+  color-scheme: dark;
+  --ink: #0e1317;
+  --gold: #e2bf85;
+  --ivory: #faf0da;
+  --line: 1px solid #aa89554d;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --caps: Cinzel, Georgia, serif;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: #d7d3ca;
+  font: 1.125rem/1.75 Georgia, serif;
+}
+a { color: var(--gold); text-underline-offset: .25em; }
+a:hover { color: white; }
+img { max-width: 100%; }
+h1, h2, h3 { font: 500 2.25rem/1.1 var(--display); color: var(--ivory); }
+h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin: 0 0 .6em; }
+.page, .entries { margin: auto; width: min(89%, 44rem); padding: 4rem 0 6rem; }
+.page { min-height: 54vh; }
+.page li { margin-bottom: .75rem; }
+.seal { display: block; width: 18rem; margin: -3rem auto 1rem; mix-blend-mode: lighten; }
+
+.site-nav, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-nav, .section-heading a, footer a {
+  font: 500 .95rem var(--caps);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.site-nav {
+  padding: .65rem 5%;
+  border-bottom: 1px solid #806844;
+  gap: 2vw;
+  color: #b59361;
+}
+.site-nav a, .entries a, footer a { text-decoration: none; }
+.site-nav a { color: var(--ivory); }
+.site-nav a:hover, .site-nav .active, .site-nav .site-name { color: var(--gold); }
+.site-nav .site-name {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font-size: 1.75rem;
+}
+.crest {
+  width: 3.65rem;
+  aspect-ratio: 1;
+  background: url(/icons/crest.png) center 30% / 160% no-repeat;
+  border-radius: 50%;
+  mix-blend-mode: lighten;
+}
+
+.frontispiece { position: relative; isolation: isolate; }
+.frontispiece .gatsby-image-wrapper { display: block; max-height: 84vh; }
+.frontispiece [data-main-image] { opacity: 1 !important; transition: none !important; }
+.inscription {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  background: linear-gradient(transparent 44%, #070b1044 60%, #0b1015e3 84%, var(--ink));
+  text-align: center;
+  text-shadow: 0 2px 12px #000;
+}
+.inscription h1 { font-size: min(5.2vw, 5.8rem, 8vh); margin: .15em 0 .3em; }
+.inscription em { color: var(--gold); }
+.inscription p {
+  margin: 0 0 min(3.5vw, 5vh);
+  font: 500 clamp(.8rem, 1.15vw, 1.15rem)/1.6 var(--caps);
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  color: var(--ivory);
+}
+.ornament { display: flex; align-items: center; gap: .65rem; color: var(--gold); line-height: 1; }
+.ornament::before, .ornament::after {
+  content: "";
+  width: 7rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+.ornament::after { transform: rotate(180deg); }
+.entries { width: min(88%, 62rem); padding-top: 3rem; }
+.section-heading, .entries article { border-bottom: var(--line); }
+.section-heading h2 { margin: 0 0 .55em; }
+.entries h3 { margin: 1.6rem 0 .4rem; font-size: 1.9rem; }
+.entries p { margin: 0 0 1.7rem; }
+footer { border-top: var(--line); padding: 2rem 5%; gap: 1rem; }
+footer span { font: italic 500 1.3rem var(--display); }
+footer a { white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .site-nav { font-size: clamp(.7rem, 3vw, .9rem); letter-spacing: .035em; padding: .65rem 4%; }
+  .site-nav .site-name { font-size: 4.4vw; gap: .4rem; }
+  .crest { width: 10vw; }
+  .inscription {
+    position: relative;
+    margin-top: -16vw;
+    padding: 12vw 4% 0;
+    background: linear-gradient(transparent, var(--ink) 16vw);
+  }
+  .inscription h1 { font-size: 8.8vw; }
+  .inscription em { display: block; }
+  .inscription p { max-width: 26em; font-size: .76rem; }
+  .section-heading h2 { font-size: 1.65rem; }
+  .section-heading a { font-size: .75rem; }
+  footer { flex-direction: column; text-align: center; }
+}
