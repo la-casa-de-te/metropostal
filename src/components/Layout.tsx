@@ -28,7 +28,7 @@ export default function Layout({ children, home, pathname }: PropsWithChildren<{
 
   return (
     <>
-      <Header />
+      <Header route={route} />
       <main className={home ? "home" : "page"}>{children}</main>
       <footer>
         <span>{motto}</span>

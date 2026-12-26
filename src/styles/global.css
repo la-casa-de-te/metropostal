@@ -41,7 +41,27 @@ h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin: 0 0 .6em; }
   white-space: nowrap;
 }
 .blog-post-content { width: min(100%, 44rem); margin-inline: auto; }
-.seal { display: block; width: 18rem; margin: -3rem auto 1rem; mix-blend-mode: lighten; }
+.page .about-crest { display: block; width: min(100%, 14rem); margin: 0 auto 2rem; }
+.character-studies { margin-top: 3rem; padding-top: 2rem; border-top: var(--line); }
+.character-studies h2 { margin: 0 0 1.5rem; font-size: clamp(1.5rem, 4vw, 2.25rem); }
+.study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.study-grid .gatsby-image-wrapper {
+  display: block;
+  width: 100%;
+  height: clamp(9rem, 36vw, 19rem);
+  border: var(--line);
+  box-sizing: border-box;
+  background: #141c20;
+}
+.illustrated-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(3.5rem, 12vw, 6rem);
+  gap: 1rem;
+  align-items: start;
+}
+.page .apps-illustration, .page .lost-windmill { display: block; margin: 2rem auto 0; }
+.page .apps-illustration { width: min(100%, 28rem); background: #b8a27a; }
+.page .lost-windmill { width: min(100%, 12rem); }
 
 .site-nav, footer {
   display: flex;
@@ -109,6 +129,13 @@ h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin: 0 0 .6em; }
 }
 .ornament::after { transform: rotate(180deg); }
 .entries { width: min(88%, 62rem); padding-top: 3rem; }
+.entries-with-art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+  align-items: start;
+  gap: 2rem;
+}
+.entries-with-art > .gatsby-image-wrapper { margin-top: 1rem; }
 .section-heading, .entries article { border-bottom: var(--line); }
 .section-heading h2 { margin: 0 0 .55em; }
 .entries h3 { margin: 1.6rem 0 .4rem; font-size: 1.9rem; }
@@ -130,6 +157,8 @@ footer a { white-space: nowrap; }
   .inscription h1 { font-size: 7.4vw; }
   .inscription em { display: block; }
   .inscription p { max-width: 26em; font-size: .76rem; }
+  .entries-with-art { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .entries-with-art > .gatsby-image-wrapper { width: min(65%, 14rem); margin-inline: auto; }
   .section-heading h2 { font-size: 1.65rem; }
   .section-heading a { font-size: .75rem; }
   footer { flex-direction: column; text-align: center; }

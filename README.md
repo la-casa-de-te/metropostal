@@ -1,8 +1,8 @@
 # Metrolog
 
-Run `npm ci` and `npm start`, then open http://localhost:4200.
-The host uses Node.js 26.15.1, recorded in `.nvmrc`. Gatsby 5.16.2 declares
-support for Node.js >=18 and <26. Node.js 24 is within that range.
+Use Node.js 24. With nvm, run `nvm install` and `nvm use` from the project root
+to select the version in `.nvmrc`. Run `npm ci` and `npm start`, then open
+http://localhost:4200.
 
 ## Where files go
 
@@ -21,7 +21,9 @@ support for Node.js >=18 and <26. Node.js 24 is within that range.
 
 Both `src/posts/notes.mdx` and `src/posts/notes/index.mdx` map to
 `/blog/notes/`. Choose one per URL. Nested paths are preserved.
-The MDX plugin also compiles .md files. The blog index lists posts by URL.
+The MDX plugin also compiles .md files. The blog index lists newest posts first,
+uses URL order for date ties, and lists undated posts last. The homepage shows
+the first three posts in that same order.
 
 For a post with an image, place hero.jpg beside index.mdx. Both hero
 fields are optional. Gatsby Image generates responsive sizes. The template

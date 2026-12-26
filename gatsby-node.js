@@ -7,6 +7,7 @@ exports.onCreateNode = ({ node, getNode, actions }) => {
 
   const slug = file.relativePath.replace(/\.mdx?$/, "").replace(/\/index$/, "")
   actions.createNodeField({ node, name: "postPath", value: `/blog/${slug}/` })
+  actions.createNodeField({ node, name: "hasDate", value: Boolean(node.frontmatter?.date) })
   actions.createNodeField({ node, name: "title", value: node.frontmatter?.title || path.basename(slug) })
 }
 
@@ -40,6 +41,7 @@ exports.createSchemaCustomization = ({ actions }) => {
     }
     type MdxFields {
       postPath: String
+      hasDate: Boolean
       title: String
     }
   `)
