@@ -1,7 +1,6 @@
 import React from "react"
-import { graphql, Link } from "gatsby"
-import "@fontsource/lato/latin-400.css"
-import "@fontsource/neuton/latin-700.css"
+import { graphql } from "gatsby"
+import EntryList from "./EntryList"
 
 export type PostListData = {
   allMdx: {
@@ -12,30 +11,27 @@ export type PostListData = {
   }
 }
 
-export default function PostList({ posts, heading: Heading }: {
+export default function PostList({ posts, heading }: {
   posts: PostListData["allMdx"]["nodes"]
   heading: "h2" | "h3"
 }) {
-  return (
-    <div className="post-list">
-      {posts.map(({ fields, frontmatter }) => (
-        <article key={fields.postPath}>
-          <Link className="post-card" to={fields.postPath}>
-            <Heading>{fields.title}</Heading>
-            <div className="post-meta">
-              {frontmatter?.date && (
-                <time dateTime={frontmatter.date}>{frontmatter.displayDate}</time>
-              )}
-              {frontmatter?.date && frontmatter.categories?.length ? " — " : null}
-              {frontmatter?.categories?.join(" / ")}
-              <div>{fields.wordCount} {fields.wordCount === 1 ? "Word" : "Words"}</div>
-            </div>
-            {fields.preview && <p>{fields.preview}</p>}
-          </Link>
-        </article>
-      ))}
-    </div>
-  )
+  const entries = posts.map(({ fields, frontmatter }) => ({
+    path: fields.postPath,
+    title: fields.title,
+    description: fields.preview,
+    metadata: (
+      <>
+        {frontmatter?.date && (
+          <time dateTime={frontmatter.date}>{frontmatter.displayDate}</time>
+        )}
+        {frontmatter?.date && frontmatter.categories?.length ? " — " : null}
+        {frontmatter?.categories?.join(" / ")}
+        <div>{fields.wordCount} {fields.wordCount === 1 ? "Word" : "Words"}</div>
+      </>
+    ),
+  }))
+
+  return <EntryList entries={entries} heading={heading} />
 }
 
 export const query = graphql`

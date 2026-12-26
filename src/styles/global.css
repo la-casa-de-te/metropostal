@@ -55,15 +55,15 @@
   box-sizing: border-box;
   background: #141c20;
 }
-body:has(.post-list) {
+body:has(.entry-list) {
   --ink: #193c40;
   --gold: #deb271;
   --ivory: #e3bc9f;
   color: #cfbbb5;
 }
-.page:has(> .post-list) { width: min(89%, 64.5rem); }
-.post-list { display: grid; gap: 30px; }
-.post-card {
+.page:has(> .entry-list) { width: min(89%, 64.5rem); }
+.entry-list { display: grid; gap: 30px; }
+.entry-card {
   display: block;
   padding: 1rem;
   background: #493449;
@@ -72,21 +72,21 @@ body:has(.post-list) {
   text-decoration: none;
   transition: background-color .25s ease, box-shadow .25s ease, border-radius .25s ease;
 }
-.post-card:is(:hover, :focus-visible) {
+.entry-card:is(:hover, :focus-visible) {
   background: #563d51;
   border-radius: 5px;
   box-shadow: 0 11px 22px 4px #152f3655;
 }
-.post-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-.post-card :is(h2, h3) {
+.entry-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.entry-card :is(h2, h3) {
   margin: 0 0 1rem;
   color: var(--ivory);
   font: 700 1.485rem/1.1 "Neuton", Georgia, serif;
   letter-spacing: normal;
   word-spacing: normal;
 }
-.post-meta { color: var(--gold); font-size: .7875rem; line-height: 1.94rem; }
-.post-card p { margin: 1rem 0 0; }
+.entry-meta { color: var(--gold); font-size: .7875rem; line-height: 1.94rem; }
+.entry-card p { margin: 1rem 0 0; }
 .page .apps-illustration, .page .lost-windmill { display: block; margin: 2rem auto 0; }
 .page .apps-illustration { width: min(100%, 28rem); background: #b8a27a; }
 .page .lost-windmill { width: min(100%, 12rem); }
