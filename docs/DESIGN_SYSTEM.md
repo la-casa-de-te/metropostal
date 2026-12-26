@@ -65,3 +65,11 @@ The homepage, blog index and React Apps index pair deep teal (#193C40) with aube
 headings (#E3BC9F) and rose parchment text (#CFBBB5). Keep Metromental’s
 Neuton bold card titles and Lato body text. The blog and React Apps indexes use a 64.5rem
 maximum width.
+
+## Palette scope
+
+Use the illustration palette for artwork. The shared UI tokens on `:root`
+govern article pages, About, the to-do list and the 404 page. Pages containing
+`.entry-list` override the background, accent and heading tokens on `body`
+and define `--card`, `--card-active` and `--parchment` for the listing palette.
+Use those variables when styling cards so hover and keyboard focus stay in sync.

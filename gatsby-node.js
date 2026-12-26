@@ -2,8 +2,28 @@ const path = require("node:path")
 
 function prose(node) {
   if (node.type === "text" || node.type === "inlineCode") return node.value
+  // Read only literal text from MDX expressions. Never evaluate author code here.
+  if (node.type === "mdxFlowExpression" || node.type === "mdxTextExpression") {
+    const expression = node.data?.estree?.body[0]?.expression
+    if (expression?.type === "TemplateLiteral" && !expression.expressions.length) {
+      return expression.quasis[0].value.cooked ?? ""
+    }
+    return typeof expression?.value === "string" ? expression.value : ""
+  }
   if (node.name === "br" || node.type === "break") return " "
   return node.children?.map(prose).join(node.type === "paragraph" ? "" : " ") ?? ""
+}
+
+const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" })
+
+function excerpt(text) {
+  let prefix = ""
+  let length = 0
+  for (const { segment } of segmenter.segment(text)) {
+    if (++length > 118) return prefix.replace(/\s+\S*$/, "") + "…"
+    if (length < 118) prefix += segment
+  }
+  return text
 }
 
 exports.onCreateNode = async ({ node, getNode, actions }) => {
@@ -14,7 +34,9 @@ exports.onCreateNode = async ({ node, getNode, actions }) => {
   const { createProcessor } = await import("@mdx-js/mdx")
   const text = prose(createProcessor().parse(node.body)).replace(/\s+/g, " ").trim()
   const wordCount = text.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)?.length ?? 0
-  const preview = text.length > 118 ? text.slice(0, 118).replace(/\s+\S*$/, "") + "…" : text
+  const preview = excerpt(text)
+  const lang = ["Español", "es"].includes(node.frontmatter?.language) ? "es" : "en"
+  actions.createNodeField({ node, name: "lang", value: lang })
   actions.createNodeField({ node, name: "wordCount", value: wordCount })
   actions.createNodeField({ node, name: "preview", value: preview })
 
@@ -59,6 +81,7 @@ exports.createSchemaCustomization = ({ actions }) => {
       heroAlt: String
     }
     type MdxFields {
+      lang: String
       wordCount: Int
       preview: String
       postPath: String

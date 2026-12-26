@@ -1,6 +1,7 @@
 import React from "react"
 import { StaticImage } from "gatsby-plugin-image"
 import type { PageProps } from "gatsby"
+import SiteHead from "../components/SiteHead"
 import Layout from "../components/Layout"
 import EntryList from "../components/EntryList"
 
@@ -20,4 +21,7 @@ export default function ReactAppsPage({ location }: PageProps) {
   )
 }
 
-export const Head = () => <title>React Apps | Metrolog</title>
+export const Head = () => (
+  <SiteHead title="React Apps"
+    description="Explore small React applications, including a browser-based to-do list." />
+)

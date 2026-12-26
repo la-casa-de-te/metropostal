@@ -29,3 +29,21 @@ can supply the post heading.
 
 Pass finite, nonnegative numbers to `CustomChart`. Zero is valid. Invalid
 rows display “unavailable” and do not affect the meter scale.
+
+## Languages and media
+
+Use `language: "Español"` or `language: "English"` in frontmatter. The short
+codes `es` and `en` also work. Missing language defaults to English.
+`tags` and `para` preserve archive metadata. Write a dedication in the body
+if it should appear on the page.
+
+The preview limit includes the ellipsis and counts combined characters as
+one. Word counts include headings, inline code and plain string literals in
+MDX expressions. Dynamic expressions, component props and fenced code are
+excluded. Keep essential prose in the body.
+
+For inline artwork, import a named wrapper from `src/components/ArticleImages.tsx`
+and pass an `alt` description in the language of the post. Add a wrapper with
+a fixed source path for new artwork. Keep new originals in `src/assets` or
+beside the post. Use `preload="none"` for video and supply verified captions
+for speech and meaningful sounds.

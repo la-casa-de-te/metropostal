@@ -75,7 +75,8 @@ Checked items describe implemented changes. Each task includes the evidence need
 
 ### F13 · Share site metadata and clarify the repository name
 
-- [ ] Use `siteMetadata.title` for shared branding and a shared Gatsby Head component for descriptive titles and descriptions. Document the relationship between Metrolog and `metropostal` in the README. Add `siteUrl` and canonical tags once the public origin is known.
+- [x] Share branding, page titles and descriptions through `SiteHead` and document the repository name in the README.
+- [ ] Add `siteUrl` and canonical tags once the public origin is known.
 - Acceptance — Inspect generated HTML for the homepage, blog index, an article, and the 404 page. Titles and descriptions fit each page, and any canonical URL uses the confirmed origin.
 
 ### F14 · Assess tooling and dependency maintenance
@@ -87,3 +88,13 @@ Checked items describe implemented changes. Each task includes the evidence need
 
 - [ ] Confirm the public origin and hosting configuration. Assess sitemap, RSS, and manifest independently, and assess a report-only CSP against production assets if the host supports it.
 - Acceptance — Record which features are justified. Validate any generated feed or sitemap against the public origin, any manifest against the install experience, and any proposed CSP against production resource loading before enforcement.
+
+## Follow-up review
+
+- [x] Add CI checks for persistence, MDX extraction, route collisions, chart values, index ordering and generated HTML.
+- [x] Mark bilingual content and describe inline illustrations in the article language.
+- [x] Generate responsive images for the 21 inline archive references. At device scale 1, Chrome selected a 10,284-byte WebP at 320px and a 26,564-byte WebP at 1440px for “3 Feet”. The original PNG is 1,257,540 bytes.
+- [x] Count literal MDX text and include the ellipsis within the preview limit.
+- [x] Preserve temporary tasks during read recovery, repair duplicate IDs in linear time and restore focus after deletion.
+- [x] Associate the three Jodorowsky video players with the adjacent quotations.
+- [ ] Verify the three clips against their audio and provide synchronized captions where needed. The quotations alone do not establish timing or completeness.

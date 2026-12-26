@@ -48,5 +48,14 @@ import CustomChart from "../../components/CustomChart"
 
 ## Checks
 
-Run `npm run typecheck` and `npm run build` as CI does. Run `npm run serve`
-for a local preview.
+CI runs these checks after installation, in order.
+
+```sh
+npm run typecheck
+npm test
+npm run build
+npm run test:output
+```
+
+Run `npm run serve` for a local preview. See the [content guide](docs/CONTENT_STYLE.md)
+for article languages, illustrations and preview rules.

@@ -2,6 +2,7 @@ import React from "react"
 import { graphql, Link, type PageProps } from "gatsby"
 import { StaticImage } from "gatsby-plugin-image"
 
+import SiteHead from "../components/SiteHead"
 import Layout from "../components/Layout"
 
 import PostList, { type PostListData } from "../components/PostList"
@@ -34,7 +35,10 @@ export default function HomePage({ data, location }: PageProps<PostListData>) {
   )
 }
 
-export const Head = () => <title>Metrolog — Tilting at Algorithmic Windmills</title>
+export const Head = () => (
+  <SiteHead home title="Tilting at Algorithmic Windmills"
+    description="A Faustian logbook for the digital wasteland. Read the latest essays and poems." />
+)
 
 export const query = graphql`
   query HomePage {

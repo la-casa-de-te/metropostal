@@ -43,6 +43,7 @@
   text-align: end;
 }
 .blog-post-content { width: min(100%, 44rem); margin-inline: auto; }
+.blog-post-content pre { overflow-x: auto; }
 .page .about-crest { display: block; width: min(100%, 14rem); margin: 0 auto 2rem; }
 .character-studies { margin-top: 3rem; padding-top: 2rem; border-top: var(--line); }
 .character-studies h2 { margin: 0 0 1.5rem; font-size: clamp(1.5rem, 4vw, 2.25rem); }
@@ -59,21 +60,24 @@ body:has(.entry-list) {
   --ink: #193c40;
   --gold: #deb271;
   --ivory: #e3bc9f;
-  color: #cfbbb5;
+  --card: #493449;
+  --card-active: #563d51;
+  --parchment: #cfbbb5;
+  color: var(--parchment);
 }
 .page:has(> .entry-list) { width: min(89%, 64.5rem); }
 .entry-list { display: grid; gap: 30px; }
 .entry-card {
   display: block;
   padding: 1rem;
-  background: #493449;
+  background: var(--card);
   color: inherit;
   font: 400 1.125rem/1.722 "Lato", sans-serif;
   text-decoration: none;
   transition: background-color .25s ease, box-shadow .25s ease, border-radius .25s ease;
 }
 .entry-card:is(:hover, :focus-visible) {
-  background: #563d51;
+  background: var(--card-active);
   border-radius: 5px;
   box-shadow: 0 11px 22px 4px #152f3655;
 }

@@ -1,6 +1,7 @@
 import React from "react"
 import { StaticImage } from "gatsby-plugin-image"
 import { Link, type PageProps } from "gatsby"
+import SiteHead from "../components/SiteHead"
 import Layout from "../components/Layout"
 
 export default function About({ location }: PageProps) {
@@ -37,4 +38,7 @@ export default function About({ location }: PageProps) {
   )
 }
 
-export const Head = () => <title>About | Metrolog</title>
+export const Head = () => (
+  <SiteHead title="About"
+    description="Meet Don Faust and explore the ideas behind the logbook and its React apps." />
+)

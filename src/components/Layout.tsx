@@ -1,5 +1,6 @@
 import React, { type PropsWithChildren } from "react"
 import { Link } from "gatsby"
+import { useSiteTitle } from "./SiteHead"
 import Header from "./Header"
 import "../styles/tailwind.css"
 import "../styles/global.css"
@@ -26,13 +27,14 @@ export default function Layout({ children, home, pathname }: PropsWithChildren<{
   const route = pathname.replace(/\/$/, "")
   const motto = pageMottos.get(route) ?? postMottos[route.length % postMottos.length]
 
+  const siteTitle = useSiteTitle()
   return (
     <>
       <Header route={route} />
       <main className={home ? "home" : "page"}>{children}</main>
       <footer>
         <span>{motto}</span>
-        <Link to="/about/">About Metrolog</Link>
+        <Link to="/about/">About {siteTitle}</Link>
       </footer>
     </>
   )

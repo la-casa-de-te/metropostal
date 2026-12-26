@@ -1,6 +1,7 @@
 import React from "react"
 import { StaticImage } from "gatsby-plugin-image"
 import { Link } from "gatsby"
+import SiteHead from "../components/SiteHead"
 import Layout from "../components/Layout"
 
 export default function NotFound() {
@@ -14,4 +15,7 @@ export default function NotFound() {
   )
 }
 
-export const Head = () => <title>Page not found | Metrolog</title>
+export const Head = () => (
+  <SiteHead title="Page not found"
+    description="This page could not be found. Browse the full logbook." />
+)

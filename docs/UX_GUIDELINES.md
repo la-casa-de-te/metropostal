@@ -14,3 +14,12 @@
   a stale edit warns the user and preserves the newer saved list.
 - Describe meaningful images in context. Use empty alt text for decorative
   images and hide purely decorative symbols from assistive technology.
+- Mark article text and card excerpts with their language. Keep English dates
+  and navigation in English even inside Spanish articles.
+- Reserve space for artwork during loading. Verify that inline images load at
+  phone and desktop sizes. Associate video quotations with the player and
+  check captions against the audio before publishing.
+- After deleting a task, move focus to the next delete button, the previous
+  one at the end of the list, or the new-task field when the list is empty.
+  Simulate a failed initial read, add a task, then retry and verify that both
+  stored and temporary tasks survive.

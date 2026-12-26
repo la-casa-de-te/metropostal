@@ -1,3 +1,4 @@
+import SiteHead from "../components/SiteHead"
 import Layout from "../components/Layout"
 import React from "react"
 import { graphql, type PageProps } from "gatsby"
@@ -13,7 +14,10 @@ export default function BlogPage({ data, location }: PageProps<PostListData>) {
   )
 }
 
-export const Head = () => <title>Blog | Metrolog</title>
+export const Head = () => (
+  <SiteHead title="Blog"
+    description="Browse the complete collection of essays and poems in English and Spanish." />
+)
 
 export const query = graphql`
   query BlogPage {
