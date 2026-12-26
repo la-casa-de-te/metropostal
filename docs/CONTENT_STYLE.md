@@ -6,6 +6,9 @@ Metrolog”. Open posts with a self-contained sentence that works as an excerpt.
 
 Create a post at `src/posts/short-slug.mdx` or `src/posts/short-slug/index.mdx`.
 Both produce `/blog/short-slug/`, so choose one. Keep published slugs stable.
+Root `src/posts/index.md` and `src/posts/index.mdx` fail the build. Without a
+title, the template uses the last slug segment. The homepage and full index
+both request a 118-character excerpt. The index also shows the date when present.
 
 Start with a descriptive frontmatter title. For a post with a local image,
 include the relative path and a description.
@@ -20,5 +23,8 @@ heroAlt: "A windmill casts a long shadow across a field at dusk."
 ```
 
 Use the date the post was written in `YYYY-MM-DD` format. Omit both image fields
-for text-only posts. Begin body sections at heading
-level two so the template can supply the post heading.
+for text-only posts. Begin body sections at heading level two so the template
+can supply the post heading.
+
+Pass finite, nonnegative numbers to `CustomChart`. Zero is valid. Invalid
+rows display “unavailable” and do not affect the meter scale.

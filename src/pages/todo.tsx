@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import type { PageProps } from "gatsby"
 import Layout from "../components/Layout"
 import "../styles/todo.css"
@@ -6,7 +6,7 @@ import "../styles/todo.css"
 type Task = { id: number; text: string; done: boolean }
 const storageKey = "metrolog.tasks.v1"
 
-type StorageStatus = "loading" | "saved" | "damaged" | "replace-error" | "read-error" | "write-error"
+type StorageStatus = "loading" | "saved" | "damaged" | "replace-error" | "conflict" | "read-error" | "write-error"
 
 function nextTaskId(used: Set<number>) {
   let id = 1
@@ -50,9 +50,12 @@ export default function TodoPage({ location }: PageProps) {
   const [draft, setDraft] = useState("")
   const [storage, setStorage] = useState<StorageStatus>("loading")
 
+  const snapshot = useRef<string | null>(null)
+
   useEffect(() => {
     try {
-      const { tasks, damaged } = readTasks(localStorage.getItem(storageKey))
+      snapshot.current = localStorage.getItem(storageKey)
+      const { tasks, damaged } = readTasks(snapshot.current)
       setTasks(tasks)
       setStorage(damaged ? "damaged" : "saved")
     } catch {
@@ -62,7 +65,13 @@ export default function TodoPage({ location }: PageProps) {
 
   function save(next: Task[], onFailure: StorageStatus = "write-error") {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(next))
+      if (localStorage.getItem(storageKey) !== snapshot.current) {
+        setStorage("conflict")
+        return
+      }
+      const serialized = JSON.stringify(next)
+      localStorage.setItem(storageKey, serialized)
+      snapshot.current = serialized
       setStorage("saved")
     } catch {
       setStorage(onFailure)
@@ -93,6 +102,7 @@ export default function TodoPage({ location }: PageProps) {
   const storageMessage: Record<StorageStatus, string> = {
     loading: "Loading saved tasks.",
     saved: "Tasks are saved in this browser.",
+    conflict: "Saved tasks changed in another tab. Edits here are temporary. Copy your changes before reloading.",
     damaged: "Saved task data is damaged. Edits are temporary until you replace it.",
     "replace-error": "Could not replace the damaged data. Restore storage access and try again.",
     "read-error": "Could not read saved tasks. Edits are temporary. Restore storage access and reload.",
@@ -112,7 +122,7 @@ export default function TodoPage({ location }: PageProps) {
         <p role="status">
           {tasks.length ? `${remaining} of ${tasks.length} remaining` : "No tasks yet."}
         </p>
-        <ul>
+        <ul role="list">
           {tasks.map(task => (
             <li key={task.id}>
               <label>

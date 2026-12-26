@@ -1,3 +1,5 @@
+> Historical review of an earlier checkout. See the [current backlog](FEEDBACK_TASKS.md) for implementation status. The security observations do not cover dependency advisories.
+
 # Metrolog feedback review
 
 I would fix the misleading 404 link and protect saved to-do items first, then align the Node version and add a build check in CI. I would also make the homepage show the latest entries before the logbook grows. The feedback correctly identifies several source-level problems, but it gives the CSS cascade more urgency than the current pages warrant. The implementation backlog has acceptance criteria for each finding. [Original feedback](FEEDBACK.md) · [Implementation backlog](FEEDBACK_TASKS.md)

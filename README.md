@@ -1,5 +1,8 @@
 # Metrolog
 
+Metrolog is the site published from the `metropostal` repository. See the
+[architecture guide](docs/ARCHITECTURE.md) for routes and data flow.
+
 Use Node.js 24. With nvm, run `nvm install` and `nvm use` from the project root
 to select the version in `.nvmrc`. Run `npm ci` and `npm start`, then open
 http://localhost:4200.
@@ -7,7 +10,7 @@ http://localhost:4200.
 ## Where files go
 
 - Gatsby copies `static/` directly to the site root. Reference files by URL,
-  e.g. `/icons/favicon.svg`, `/images/banner.jpg`, or `/fonts/body.woff2`.
+  such as `/favicon.ico` or `/icons/crest.png`.
 - Import shared assets from `src/assets/` in TSX or MDX. Use Gatsby's
   StaticImage for optimized raster images with a fixed source path.
 - Use `src/components/` for reusable UI and MDX components.
@@ -21,11 +24,13 @@ http://localhost:4200.
 
 Both `src/posts/notes.mdx` and `src/posts/notes/index.mdx` map to
 `/blog/notes/`. Choose one per URL. Nested paths are preserved.
-The MDX plugin also compiles .md files. The blog index lists newest posts first,
+The MDX plugin also compiles `.md` files. Root `src/posts/index.md` and
+`src/posts/index.mdx` are rejected. Use a named slug for every post.
+The blog index lists newest posts first,
 uses URL order for date ties, and lists undated posts last. The homepage shows
 the first three posts in that same order.
 
-For a post with an image, place hero.jpg beside index.mdx. Both hero
+For the example below, put `hero.jpg` beside `src/posts/notes/index.mdx`. Both hero
 fields are optional. Gatsby Image generates responsive sizes. The template
 renders the title as the main heading, falling back to the last URL segment.
 
@@ -43,4 +48,5 @@ import CustomChart from "../../components/CustomChart"
 
 ## Checks
 
-Run `npm run typecheck`, then `npm run build` and `npm run serve` for a local preview.
+Run `npm run typecheck` and `npm run build` as CI does. Run `npm run serve`
+for a local preview.

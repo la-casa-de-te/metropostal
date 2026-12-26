@@ -1,3 +1,5 @@
+> Historical review of an earlier checkout. See the [current backlog](FEEDBACK_TASKS.md) for implementation status. The security observations do not cover dependency advisories.
+
 **[la-casa-de-te/metropostal](https://github.com/la-casa-de-te/metropostal)** (internally named **Metrolog**) is a clean, minimal Gatsby 5 + React 18 + TypeScript + MDX + Tailwind CSS v4 blog. The codebase is well-structured and strictly typed with no high-severity security issues, though it has a handful of real bugs around CSS cascade layering, post sorting, Node.js version compatibility, and client-side state edge cases.
 
 ### Overview & Stack

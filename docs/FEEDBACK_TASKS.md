@@ -1,6 +1,6 @@
 # Metrolog feedback backlog
 
-Work through the fixes in this order. Each task includes the evidence needed to close it. The [feedback review](FEEDBACK_REVIEW.md) explains the priorities.
+Checked items describe implemented changes. Each task includes the evidence needed to close it. The [feedback review](FEEDBACK_REVIEW.md) explains the priorities.
 
 ## Fix first
 
@@ -40,32 +40,35 @@ Work through the fixes in this order. Each task includes the evidence needed to 
 
 ### F07 · Put shared element defaults in the base layer
 
-- [ ] Move competing element defaults in `src/styles/global.css` into `@layer base` and keep the documented Tailwind layer order. Add a scoped to-do list marker reset and retain accessible list semantics. Update the design guide to document the new precedence.
+- [x] Move competing element defaults in `src/styles/global.css` into `@layer base` and keep the documented Tailwind layer order. Add a scoped to-do list marker reset and retain accessible list semantics. Update the design guide to document the new precedence.
 - Acceptance — A utility can override a competing base declaration in a preview. Check homepage section alignment, article typography, list markers, and the to-do form below and above the 700px breakpoint.
 
 ### F08 · Check and fix post date overflow
 
-- [ ] Check a short title paired with a long formatted date at phone widths and increased zoom. If overflow is reproduced, adjust sizing or wrapping while retaining the desktop alignment.
+- [x] Allow dates to size the header and wrap within the viewport. Retain end alignment.
 - Acceptance — The complete date is readable without clipping or horizontal page scrolling, and `dateTime` still uses a machine-readable date.
 
 ### F09 · Make the MDX title schema and root-index policy explicit
 
-- [ ] Declare `title: String` on `MdxFrontmatter`. Reject root-level `src/posts/index.md` and `index.mdx` with an actionable error. Document the requirement for a named slug.
+- [x] Declare `title: String` on `MdxFrontmatter`. Reject root-level `src/posts/index.md` and `index.mdx` with an actionable error. Document the requirement for a named slug.
 - Acceptance — Titled posts and title fallbacks still build. Named flat and folder posts keep their existing routes, duplicate paths still fail, and a root index reports the expected error.
 
 ### F10 · Validate chart values before scaling
 
-- [ ] Define the chart input as finite, nonnegative counts. Exclude invalid values from the scale and provide consistent visible treatment when a row or the whole chart has no valid value.
+- [x] Define the chart input as finite, nonnegative counts. Exclude invalid values from the scale and provide consistent visible treatment when a row or the whole chart has no valid value.
 - Acceptance — Positive and zero values render correctly. Negative values, `NaN`, and infinities cannot distort valid meters or appear as valid counts. Empty and all-invalid inputs render clearly.
 
-### F11 · Reserve crest space and measure hero image delivery
+### F11 · Measure hero image delivery
 
-- [ ] Add intrinsic dimensions for the square crest and keep it responsive. Measure the homepage hero’s delivered format and bytes at representative phone and desktop widths, then compare a smaller export against the current artwork.
+- [x] The About crest now uses Gatsby StaticImage with a constrained width of 224px and responsive sizing.
+- Chrome at device scale 1 loaded WebP images of 101,698 bytes at 320px and 208,134 bytes at 1440px. Keep the existing quality until comparing an alternative.
+
+- [ ] Measure the homepage hero’s delivered format and bytes at representative phone and desktop widths, then compare a smaller export against the current artwork.
 - Acceptance — The crest reserves space before loading. Record the hero’s before-and-after bytes and visual comparison, or document why the current output is preferable.
 
 ### F12 · Add dates and excerpts to the full blog index
 
-- [ ] After F05, display a semantic date where present and a short MDX excerpt on `/blog/`. Follow the content guide for excerpt voice and keep each post title as the link.
+- [x] After F05, display a semantic date where present and a short MDX excerpt on `/blog/`. Follow the content guide for excerpt voice and keep each post title as the link.
 - Acceptance — Dated and undated entries render cleanly, and the list is easy to scan at phone widths.
 
 ## Maintenance and publishing

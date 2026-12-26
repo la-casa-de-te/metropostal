@@ -4,7 +4,13 @@ import { StaticImage } from "gatsby-plugin-image"
 import { graphql, Link, type PageProps } from "gatsby"
 
 type Data = {
-  allMdx: { nodes: { fields: { postPath: string; title: string } }[] }
+  allMdx: {
+    nodes: {
+      fields: { postPath: string; title: string }
+      excerpt: string
+      frontmatter?: { date?: string; displayDate?: string }
+    }[]
+  }
 }
 
 export default function BlogPage({ data, location }: PageProps<Data>) {
@@ -16,6 +22,10 @@ export default function BlogPage({ data, location }: PageProps<Data>) {
           {data.allMdx.nodes.map(post => (
             <li key={post.fields.postPath}>
               <Link to={post.fields.postPath}>{post.fields.title}</Link>
+              {post.frontmatter?.date && (
+                <time dateTime={post.frontmatter.date}>{post.frontmatter.displayDate}</time>
+              )}
+              {post.excerpt && <p>{post.excerpt}</p>}
             </li>
           ))}
         </ul>
@@ -40,6 +50,11 @@ export const query = graphql`
     ) {
       nodes {
         fields { postPath title }
+        excerpt(pruneLength: 118)
+        frontmatter {
+          date(formatString: "YYYY-MM-DD")
+          displayDate: date(formatString: "MMMM D, YYYY", locale: "en")
+        }
       }
     }
   }

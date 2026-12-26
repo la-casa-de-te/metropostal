@@ -1,6 +1,5 @@
 # Design system
 
-**Concise Answer:**
 The **metrolog** aesthetic is **Dark Cyber-Romantic Illustration**: an overcast, melancholic oil-and-ink painterly style fusing weathered medieval-baroque machinery with faint celestial/geometric linework over a desaturated slate, tarnished bronze, and sickly ochre palette.
 
 ---
@@ -53,8 +52,9 @@ uses `flex items-center justify-between` to align its title and link.
 
 Keep token values in `src/styles/global.css` and expose them through
 `@theme inline` in `src/styles/tailwind.css`. Preflight is omitted to preserve
-existing element styles. Unlayered CSS overrides layered utilities, so remove
-conflicting declarations when migrating a rule.
+existing element styles. The layer order is theme, base, components, utilities.
+Keep element defaults in `@layer base` so utilities can override them.
+Unlayered page and component selectors still take precedence over utilities.
 
 Use Trebuchet MS with a system sans-serif fallback for blog post prose. Use the
 system sans-serif for other body copy. Keep prose within the 44rem page column

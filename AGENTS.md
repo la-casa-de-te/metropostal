@@ -12,6 +12,3 @@ Before making changes, read all five project guides.
 Keep the guides current when conventions change. Use npm and the Node version in
 `.nvmrc`. Run `npm run typecheck` and `npm run build` after code or configuration
 changes. Check affected pages at narrow and wide widths after visual changes.
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
-git push -u origin main

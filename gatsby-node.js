@@ -5,7 +5,11 @@ exports.onCreateNode = ({ node, getNode, actions }) => {
   const file = getNode(node.parent)
   if (file?.sourceInstanceName !== "posts") return
 
-  const slug = file.relativePath.replace(/\.mdx?$/, "").replace(/\/index$/, "")
+  const stem = file.relativePath.replace(/\.mdx?$/, "")
+  if (stem === "index") {
+    throw new Error(`Rename src/posts/${file.relativePath} to a named post such as notes.mdx or notes/index.mdx`)
+  }
+  const slug = stem.replace(/\/index$/, "")
   actions.createNodeField({ node, name: "postPath", value: `/blog/${slug}/` })
   actions.createNodeField({ node, name: "hasDate", value: Boolean(node.frontmatter?.date) })
   actions.createNodeField({ node, name: "title", value: node.frontmatter?.title || path.basename(slug) })
@@ -35,6 +39,7 @@ exports.createSchemaCustomization = ({ actions }) => {
       fields: MdxFields
     }
     type MdxFrontmatter {
+      title: String
       date: Date @dateformat
       hero: File @fileByRelativePath
       heroAlt: String
