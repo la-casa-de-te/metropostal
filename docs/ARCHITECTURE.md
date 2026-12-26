@@ -7,7 +7,7 @@ Run `npm ci` to install locked dependencies and `npm run develop` for local prev
   `src/components`. Layout imports Tailwind and global CSS and renders the header and footer.
 - `gatsby-config.js` registers the assets and posts directories, image processing,
   MDX and PostCSS. Keep processed images in `src/assets` or alongside a post.
-- `gatsby-node.js` derives each post's title and URL, rejects root index files and duplicate URLs and
+- `gatsby-node.js` derives each post's title, URL, word count and preview, rejects root index files and duplicate URLs and
   passes the post ID and title to `src/templates/blog-post.tsx`.
 - The homepage queries the first three posts in the blog index order. Both
   sort by date descending, then by URL ascending, with undated posts last.

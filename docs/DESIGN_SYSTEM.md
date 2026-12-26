@@ -59,3 +59,9 @@ Unlayered page and component selectors still take precedence over utilities.
 Use Trebuchet MS with a system sans-serif fallback for blog post prose. Use the
 system sans-serif for other body copy. Keep prose within the 44rem page column
 and use the wider 62rem entries layout for the homepage list.
+
+The homepage and blog index pair deep teal (#193C40) with aubergine cards
+(#493449, #563D51 on hover or focus). Use amber metadata (#DEB271), peach
+headings (#E3BC9F) and rose parchment text (#CFBBB5). Keep Metromental’s
+Neuton bold card titles and Lato body text. The full archive uses a 64.5rem
+maximum width.

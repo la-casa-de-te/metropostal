@@ -4,11 +4,9 @@ import { StaticImage } from "gatsby-plugin-image"
 
 import Layout from "../components/Layout"
 
-type Data = {
-  allMdx: { nodes: { excerpt: string; fields: { postPath: string; title: string } }[] }
-}
+import PostList, { type PostListData } from "../components/PostList"
 
-export default function HomePage({ data, location }: PageProps<Data>) {
+export default function HomePage({ data, location }: PageProps<PostListData>) {
   return (
     <Layout home pathname={location.pathname}>
       <section className="frontispiece">
@@ -26,14 +24,7 @@ export default function HomePage({ data, location }: PageProps<Data>) {
           <Link to="/blog/">All posts →</Link>
         </div>
         <div className="entries-with-art">
-          <div>
-            {data.allMdx.nodes.map(({ fields, excerpt }) => (
-              <article key={fields.postPath}>
-                <h3><Link to={fields.postPath}>{fields.title}</Link></h3>
-                <p>{excerpt}</p>
-              </article>
-            ))}
-          </div>
+          <PostList posts={data.allMdx.nodes} heading="h3" />
           <StaticImage src="../assets/don-faust-armored-figure.png"
             alt="Don Faust in weathered armor and a tattered cloak, holding a spiral lance"
             width={320} placeholder="none" />
@@ -56,10 +47,7 @@ export const query = graphql`
       ]
       filter: { fields: { postPath: { ne: null } } }
     ) {
-      nodes {
-        excerpt(pruneLength: 118)
-        fields { postPath title }
-      }
+      nodes { ...PostCard }
     }
   }
 `

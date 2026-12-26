@@ -8,7 +8,8 @@ Create a post at `src/posts/short-slug.mdx` or `src/posts/short-slug/index.mdx`.
 Both produce `/blog/short-slug/`, so choose one. Keep published slugs stable.
 Root `src/posts/index.md` and `src/posts/index.mdx` fail the build. Without a
 title, the template uses the last slug segment. The homepage and full index
-both request a 118-character excerpt. The index also shows the date when present.
+show a preview of up to 118 characters, a word count and the date when present.
+Add an optional `categories` list in frontmatter to show labels beside the date.
 
 Start with a descriptive frontmatter title. For a post with a local image,
 include the relative path and a description.

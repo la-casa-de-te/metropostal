@@ -18,7 +18,7 @@
     font: 1.125rem/1.75 var(--body);
   }
   a { color: var(--gold); text-underline-offset: .25em; }
-  a:hover { color: white; }
+  a:hover { color: var(--ivory); }
   img { max-width: 100%; }
   h1, h2, h3 { font: 600 2.25rem/1.2 var(--display); letter-spacing: .015em; word-spacing: .06em; color: var(--ivory); }
   h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin: 0 0 .6em; }
@@ -55,15 +55,38 @@
   box-sizing: border-box;
   background: #141c20;
 }
-.illustrated-list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(3.5rem, 12vw, 6rem);
-  gap: 1rem;
-  align-items: start;
+body:has(.post-list) {
+  --ink: #193c40;
+  --gold: #deb271;
+  --ivory: #e3bc9f;
+  color: #cfbbb5;
 }
-.illustrated-list ul { margin: 0; padding-inline-start: 1.25rem; }
-.illustrated-list time { display: block; font-size: .9rem; }
-.illustrated-list p { margin: .25rem 0 1.5rem; }
+.page:has(> .post-list) { width: min(89%, 64.5rem); }
+.post-list { display: grid; gap: 30px; }
+.post-card {
+  display: block;
+  padding: 1rem;
+  background: #493449;
+  color: inherit;
+  font: 400 1.125rem/1.722 "Lato", sans-serif;
+  text-decoration: none;
+  transition: background-color .25s ease, box-shadow .25s ease, border-radius .25s ease;
+}
+.post-card:is(:hover, :focus-visible) {
+  background: #563d51;
+  border-radius: 5px;
+  box-shadow: 0 11px 22px 4px #152f3655;
+}
+.post-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.post-card :is(h2, h3) {
+  margin: 0 0 1rem;
+  color: var(--ivory);
+  font: 700 1.485rem/1.1 "Neuton", Georgia, serif;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+.post-meta { color: var(--gold); font-size: .7875rem; line-height: 1.94rem; }
+.post-card p { margin: 1rem 0 0; }
 .page .apps-illustration, .page .lost-windmill { display: block; margin: 2rem auto 0; }
 .page .apps-illustration { width: min(100%, 28rem); background: #b8a27a; }
 .page .lost-windmill { width: min(100%, 12rem); }
@@ -141,10 +164,8 @@
   gap: 2rem;
 }
 .entries-with-art > .gatsby-image-wrapper { margin-top: 1rem; }
-.section-heading, .entries article { border-bottom: var(--line); }
+.section-heading { margin-bottom: 1.6rem; border-bottom: var(--line); }
 .section-heading h2 { margin: 0 0 .55em; }
-.entries h3 { margin: 1.6rem 0 .4rem; font-size: 1.9rem; }
-.entries p { margin: 0 0 1.7rem; }
 footer { border-top: var(--line); padding: 2rem 5%; gap: 1rem; }
 footer span { font: italic 500 1.3rem var(--display); }
 footer a { white-space: nowrap; }
