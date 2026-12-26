@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react"
+import type { PageProps } from "gatsby"
 import Layout from "../components/Layout"
 import "../styles/todo.css"
 
 type Task = { id: number; text: string; done: boolean }
 const storageKey = "metrolog.tasks.v1"
 
-export default function TodoPage() {
+export default function TodoPage({ location }: PageProps) {
   const [tasks, setTasks] = useState<Task[]>([])
   const [draft, setDraft] = useState("")
   const [temporary, setTemporary] = useState(false)
@@ -43,7 +44,7 @@ export default function TodoPage() {
 
   const remaining = tasks.filter(task => !task.done).length
   return (
-    <Layout>
+    <Layout pathname={location.pathname}>
       <section className="todo">
         <h1>To-do list</h1>
         <form onSubmit={addTask}>

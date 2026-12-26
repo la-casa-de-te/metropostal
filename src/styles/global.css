@@ -4,24 +4,43 @@
   --gold: #e2bf85;
   --ivory: #faf0da;
   --line: 1px solid #aa89554d;
-  --display: "Cormorant Garamond", Georgia, serif;
-  --caps: Cinzel, Georgia, serif;
+  --body: system-ui, sans-serif;
+  --display: "Avenir Next", "Segoe UI", var(--body);
+  --caps: var(--body);
 }
 
 body {
   margin: 0;
   background: var(--ink);
   color: #d7d3ca;
-  font: 1.125rem/1.75 Georgia, serif;
+  font: 1.125rem/1.75 var(--body);
 }
 a { color: var(--gold); text-underline-offset: .25em; }
 a:hover { color: white; }
 img { max-width: 100%; }
-h1, h2, h3 { font: 500 2.25rem/1.1 var(--display); color: var(--ivory); }
+h1, h2, h3 { font: 600 2.25rem/1.2 var(--display); letter-spacing: .015em; word-spacing: .06em; color: var(--ivory); }
 h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin: 0 0 .6em; }
 .page, .entries { margin: auto; width: min(89%, 44rem); padding: 4rem 0 6rem; }
 .page { min-height: 54vh; }
 .page li { margin-bottom: .75rem; }
+.page:has(> .blog-post) { width: 89%; }
+.blog-post { font-family: "Trebuchet MS", var(--body); }
+.blog-post-header {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+.blog-post-header h1 { margin-bottom: .25rem; text-align-last: end; }
+.blog-post-header time {
+  display: block;
+  contain: inline-size;
+  color: var(--gold);
+  font-size: .95rem;
+  text-align: end;
+  white-space: nowrap;
+}
+.blog-post-content { width: min(100%, 44rem); margin-inline: auto; }
 .seal { display: block; width: 18rem; margin: -3rem auto 1rem; mix-blend-mode: lighten; }
 
 .site-nav, footer {
@@ -30,8 +49,8 @@ h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin: 0 0 .6em; }
   justify-content: space-between;
 }
 .site-nav, .section-heading a, footer a {
-  font: 500 .95rem var(--caps);
-  letter-spacing: .09em;
+  font: 600 .95rem var(--caps);
+  letter-spacing: .07em;
   text-transform: uppercase;
 }
 .site-nav {
@@ -48,7 +67,7 @@ h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin: 0 0 .6em; }
   display: flex;
   align-items: center;
   gap: .8rem;
-  font-size: 1.75rem;
+  font: 600 1.75rem var(--display);
 }
 .crest {
   width: 3.65rem;
@@ -72,13 +91,13 @@ h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin: 0 0 .6em; }
   text-align: center;
   text-shadow: 0 2px 12px #000;
 }
-.inscription h1 { font-size: min(5.2vw, 5.8rem, 8vh); margin: .15em 0 .3em; }
+.inscription h1 { font-size: min(5vw, 5.4rem, 8vh); margin: .15em 0 .3em; }
 .inscription em { color: var(--gold); }
 .inscription p {
   margin: 0 0 min(3.5vw, 5vh);
   font: 500 clamp(.8rem, 1.15vw, 1.15rem)/1.6 var(--caps);
   text-transform: uppercase;
-  letter-spacing: .17em;
+  letter-spacing: .12em;
   color: var(--ivory);
 }
 .ornament { display: flex; align-items: center; gap: .65rem; color: var(--gold); line-height: 1; }
@@ -108,7 +127,7 @@ footer a { white-space: nowrap; }
     padding: 12vw 4% 0;
     background: linear-gradient(transparent, var(--ink) 16vw);
   }
-  .inscription h1 { font-size: 8.8vw; }
+  .inscription h1 { font-size: 7.4vw; }
   .inscription em { display: block; }
   .inscription p { max-width: 26em; font-size: .76rem; }
   .section-heading h2 { font-size: 1.65rem; }

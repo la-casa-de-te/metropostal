@@ -13,10 +13,12 @@ include the relative path and a description.
 ```yaml
 ---
 title: "Measuring the Wind"
+date: "2026-12-24"
 hero: "./windmill.jpg"
 heroAlt: "A windmill casts a long shadow across a field at dusk."
 ---
 ```
 
-Omit both image fields for text-only posts. Begin body sections at heading
+Use the date the post was written in `YYYY-MM-DD` format. Omit both image fields
+for text-only posts. Begin body sections at heading
 level two so the template can supply the post heading.

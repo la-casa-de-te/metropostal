@@ -6,9 +6,9 @@ type Data = {
   allMdx: { nodes: { fields: { postPath: string; title: string } }[] }
 }
 
-export default function BlogPage({ data }: PageProps<Data>) {
+export default function BlogPage({ data, location }: PageProps<Data>) {
   return (
-    <Layout>
+    <Layout pathname={location.pathname}>
       <h1>Blog</h1>
       <ul>
         {data.allMdx.nodes.map(post => (

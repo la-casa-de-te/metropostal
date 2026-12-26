@@ -1,10 +1,10 @@
 import React from "react"
-import { Link } from "gatsby"
+import { Link, type PageProps } from "gatsby"
 import Layout from "../components/Layout"
 
-export default function ReactAppsPage() {
+export default function ReactAppsPage({ location }: PageProps) {
   return (
-    <Layout>
+    <Layout pathname={location.pathname}>
       <h1>React Apps</h1>
       <ul>
         <li><Link to="/todo/">To-do list</Link> — Track tasks in your browser.</li>

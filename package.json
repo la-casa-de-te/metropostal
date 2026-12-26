@@ -4,16 +4,14 @@
   "private": true,
   "description": "Metrolog blog",
   "scripts": {
-    "start": "gatsby develop",
-    "develop": "gatsby develop",
+    "start": "gatsby develop --port 4200",
+    "develop": "gatsby develop --port 4200",
     "build": "gatsby build",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@fontsource/cinzel": "^5.3.1",
-    "@fontsource/cormorant-garamond": "^5.3.1",
     "@mdx-js/mdx": "^2.3.0",
     "@mdx-js/react": "^2.3.0",
     "gatsby": "^5.16.2",

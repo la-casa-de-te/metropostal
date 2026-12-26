@@ -8,9 +8,9 @@ type Data = {
   allMdx: { nodes: { excerpt: string; fields: { postPath: string; title: string } }[] }
 }
 
-export default function HomePage({ data }: PageProps<Data>) {
+export default function HomePage({ data, location }: PageProps<Data>) {
   return (
-    <Layout home>
+    <Layout home pathname={location.pathname}>
       <section className="frontispiece">
         <StaticImage src="../assets/windmills.png" alt="An armored rider on a mechanical horse levels his lance at towering windmills under a crescent moon."
           layout="fullWidth" loading="eager" quality={94} placeholder="none" />

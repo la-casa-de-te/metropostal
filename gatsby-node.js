@@ -34,6 +34,7 @@ exports.createSchemaCustomization = ({ actions }) => {
       fields: MdxFields
     }
     type MdxFrontmatter {
+      date: Date @dateformat
       hero: File @fileByRelativePath
       heroAlt: String
     }

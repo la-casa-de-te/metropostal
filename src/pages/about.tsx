@@ -1,10 +1,10 @@
 import React from "react"
-import { Link } from "gatsby"
+import { Link, type PageProps } from "gatsby"
 import Layout from "../components/Layout"
 
-export default function About() {
+export default function About({ location }: PageProps) {
   return (
-    <Layout>
+    <Layout pathname={location.pathname}>
       <img className="seal" src="/icons/crest.png" alt="Metrolog crest with crossed windmill sails, gears, lance and quill" />
       <h1>Metrolog: Chivalry, Hubris, and the Ghost in the Circuit</h1>
       <p>Don Quixote saw giants where others saw windmills. Faust wanted to know

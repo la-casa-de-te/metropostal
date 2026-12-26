@@ -1,6 +1,6 @@
 # Metrolog
 
-Run `npm ci` and `npm start`, then open http://localhost:8000.
+Run `npm ci` and `npm start`, then open http://localhost:4200.
 The host uses Node.js 26.15.1, recorded in `.nvmrc`. Gatsby 5.16.2 declares
 support for Node.js >=18 and <26. Node.js 24 is within that range.
 

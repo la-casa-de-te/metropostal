@@ -48,13 +48,14 @@ uses `flex items-center justify-between` to align its title and link.
 | Background | `bg-ink` | #0e1317 |
 | Links and ornaments | `text-gold` | #e2bf85 |
 | Headings | `text-ivory` | #faf0da |
-| Display type | `font-display` | Cormorant Garamond |
-| Navigation | `font-caps` | Cinzel |
+| Display type | `font-display` | Avenir Next with sans-serif fallbacks |
+| Navigation | `font-caps` | System sans-serif with uppercase letter spacing |
 
 Keep token values in `src/styles/global.css` and expose them through
 `@theme inline` in `src/styles/tailwind.css`. Preflight is omitted to preserve
 existing element styles. Unlayered CSS overrides layered utilities, so remove
 conflicting declarations when migrating a rule.
 
-Use Georgia for body copy. Keep prose within the 44rem page column and use the
-wider 62rem entries layout for the homepage list.
+Use Trebuchet MS with a system sans-serif fallback for blog post prose. Use the
+system sans-serif for other body copy. Keep prose within the 44rem page column
+and use the wider 62rem entries layout for the homepage list.
