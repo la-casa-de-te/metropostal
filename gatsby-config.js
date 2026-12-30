@@ -1,4 +1,5 @@
 module.exports = {
+  jsxRuntime: "automatic",
   siteMetadata: { title: "Metrolog" },
   plugins: [
     "gatsby-plugin-postcss",

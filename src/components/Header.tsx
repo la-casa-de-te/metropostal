@@ -1,9 +1,7 @@
-import React, { useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import { Link } from "gatsby"
-import { useSiteTitle } from "./SiteHead"
 
-export default function Header() {
-  const siteTitle = useSiteTitle()
+export default function Header({ siteTitle }: { siteTitle: string }) {
   const [hidden, setHidden] = useState(false)
 
   useEffect(() => {

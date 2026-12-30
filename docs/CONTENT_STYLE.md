@@ -37,7 +37,8 @@ Use `language: "Español"` or `language: "English"` in frontmatter. The short
 codes `es` and `en` also work. Missing language defaults to English.
 For a translated post, set the same unique `translationGroup` on both
 versions and set each version’s language explicitly. The site adds a language
-label and a switch link when it finds the other version.
+label and a switch link when it finds the other version. The build rejects
+groups with more than one post in the same language.
 `tags` and `para` preserve archive metadata. Write a dedication in the body
 if it should appear on the page.
 

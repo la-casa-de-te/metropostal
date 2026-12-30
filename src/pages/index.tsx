@@ -1,11 +1,8 @@
-import React from "react"
 import { graphql, Link, type PageProps } from "gatsby"
 import { StaticImage } from "gatsby-plugin-image"
-
-import SiteHead from "../components/SiteHead"
 import Layout from "../components/Layout"
-
 import PostList, { type PostListData } from "../components/PostList"
+import SiteHead from "../components/SiteHead"
 
 export default function HomePage({ data, location }: PageProps<PostListData>) {
   return (

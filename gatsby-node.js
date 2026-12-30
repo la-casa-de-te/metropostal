@@ -1,5 +1,12 @@
 const path = require("node:path")
 
+const inlineContainers = new Set([
+  "paragraph", "heading", "emphasis", "strong", "link", "linkReference", "mdxJsxTextElement",
+])
+const previewLimit = 118
+const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" })
+let proseProcessor
+
 function prose(node) {
   if (node.type === "text" || node.type === "inlineCode") return node.value
   // Read only literal text from MDX expressions. Never evaluate author code here.
@@ -11,17 +18,23 @@ function prose(node) {
     return typeof expression?.value === "string" ? expression.value : ""
   }
   if (node.name === "br" || node.type === "break") return " "
-  return node.children?.map(prose).join(node.type === "paragraph" ? "" : " ") ?? ""
+  return node.children?.map(prose).join(inlineContainers.has(node.type) ? "" : " ") ?? ""
 }
-
-const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" })
 
 function excerpt(text) {
   let prefix = ""
   let length = 0
+  let nextSegment = ""
   for (const { segment } of segmenter.segment(text)) {
-    if (++length > 118) return prefix.replace(/\s+\S*$/, "") + "…"
-    if (length < 118) prefix += segment
+    length++
+    if (length < previewLimit) {
+      prefix += segment
+    } else if (length === previewLimit) {
+      nextSegment = segment
+    } else {
+      const end = /\s/.test(nextSegment) ? prefix : prefix.replace(/\s+\S+$/, "")
+      return end.trimEnd() + "…"
+    }
   }
   return text
 }
@@ -31,8 +44,9 @@ exports.onCreateNode = async ({ node, getNode, actions }) => {
   const file = getNode(node.parent)
   if (file?.sourceInstanceName !== "posts") return
 
-  const { createProcessor } = await import("@mdx-js/mdx")
-  const text = prose(createProcessor().parse(node.body)).replace(/\s+/g, " ").trim()
+  proseProcessor ??= import("@mdx-js/mdx").then(({ createProcessor }) => createProcessor())
+  const processor = await proseProcessor
+  const text = prose(processor.parse(node.body)).replace(/\s+/g, " ").trim()
   const wordCount = text.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)?.length ?? 0
   const preview = excerpt(text)
   const lang = ["Español", "es"].includes(node.frontmatter?.language) ? "es" : "en"
@@ -52,7 +66,6 @@ exports.onCreateNode = async ({ node, getNode, actions }) => {
 
 exports.createPages = async ({ actions, graphql }) => {
   const template = path.resolve(__dirname, "src/templates/blog-post.tsx")
-  const routes = new Set()
   const result = await graphql(`
     query PostRoutes {
       allMdx(
@@ -67,23 +80,37 @@ exports.createPages = async ({ actions, graphql }) => {
           id
           internal { contentFilePath }
           fields { postPath title lang }
+          frontmatter { translationGroup }
         }
       }
     }
   `)
   if (result.errors) throw result.errors[0]
   const posts = result.data.allMdx.nodes
-  for (const [index, post] of posts.entries()) {
-    if (routes.has(post.fields.postPath)) {
-      throw new Error(`Duplicate post URL: ${post.fields.postPath}`)
+  const routes = new Set()
+  const translationGroups = new Map()
+  for (const { fields: { postPath, lang }, frontmatter } of posts) {
+    if (routes.has(postPath)) {
+      throw new Error(`Duplicate post URL: ${postPath}`)
     }
-    routes.add(post.fields.postPath)
+    routes.add(postPath)
+
+    const group = frontmatter?.translationGroup
+    if (!group) continue
+    if (!translationGroups.has(group)) translationGroups.set(group, new Map())
+    const versions = translationGroups.get(group)
+    if (versions.has(lang)) {
+      throw new Error(`Translation group "${group}" has multiple ${lang} posts: ${versions.get(lang)} and ${postPath}`)
+    }
+    versions.set(lang, postPath)
+  }
+
+  for (const [index, post] of posts.entries()) {
     actions.createPage({
       path: post.fields.postPath,
       component: `${template}?__contentFilePath=${post.internal.contentFilePath}`,
       context: {
         id: post.id,
-        title: post.fields.title,
         previous: posts[index - 1]?.fields ?? null,
         next: posts[index + 1]?.fields ?? null,
       },

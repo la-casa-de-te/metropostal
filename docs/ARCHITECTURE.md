@@ -11,8 +11,9 @@ Run `npm ci` to install locked dependencies and `npm run develop` for local prev
   paints. Dark mode is the CSS default.
 - `gatsby-config.js` registers the assets and posts directories, image processing,
   MDX and PostCSS. Keep processed images in `src/assets` or alongside a post.
-- `gatsby-node.js` derives each post's title, URL, word count and preview, rejects root index files and duplicate URLs and
-  passes the post ID, title and adjacent posts in blog index order to `src/templates/blog-post.tsx`.
+- `gatsby-node.js` derives each post's title, URL, word count and preview. It
+  validates post URLs and translation groups before creating pages. The article
+  template queries the post by ID and receives adjacent posts in blog index order.
 - The homepage queries the first five posts in the blog index order. Both
   sort by date descending, then by URL ascending, with undated posts last.
   Check both pages when changing post fields or sorting.

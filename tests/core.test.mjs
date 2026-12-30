@@ -53,11 +53,23 @@ test("MDX includes literal text and formatting without running expressions", asy
   assert.equal(result.wordCount, 6)
 })
 
+test("inline formatting preserves words while block boundaries separate them", async () => {
+  const result = await fields("## Anti**hero**\n\nA <em>co<strong>author</strong></em>.\n\nAnother paragraph.")
+  assert.equal(result.preview, "Antihero A coauthor. Another paragraph.")
+  assert.equal(result.wordCount, 5)
+})
+
 test("preview limit includes the ellipsis and preserves whole graphemes", async () => {
   const text = "👩‍🚀".repeat(118)
   assert.equal((await fields(text)).preview, text)
   assert.equal((await fields(text + "a")).preview, "👩‍🚀".repeat(117) + "…")
   assert.equal((await fields("a".repeat(120))).preview.length, 118)
+})
+
+test("preview keeps a complete word at the cutoff", async () => {
+  const boundary = "a".repeat(111) + " words"
+  assert.equal((await fields(boundary + " continue")).preview, boundary + "…")
+  assert.equal((await fields(boundary + "worth")).preview, "a".repeat(111) + "…")
 })
 
 test("post paths, language, fallback titles and dates", async () => {
@@ -76,6 +88,17 @@ test("post paths, language, fallback titles and dates", async () => {
       data: { allMdx: { nodes: [flat, folder].map(fields => ({ fields, internal: {} })) } },
     }),
   }), /Duplicate post URL/)
+})
+
+test("ambiguous translation groups fail before Gatsby creates pages", async () => {
+  const posts = ["first", "second"].map(slug => ({
+    fields: { postPath: `/blog/${slug}/`, lang: "es" },
+    frontmatter: { translationGroup: "essay" },
+  }))
+  await assert.rejects(hooks.createPages({
+    actions: { createPage() { assert.fail("Pages must be validated before creation") } },
+    graphql: async () => ({ data: { allMdx: { nodes: posts } } }),
+  }), /Translation group "essay" has multiple es posts: \/blog\/first\/ and \/blog\/second\//)
 })
 
 test("charts retain zero and exclude invalid rows from the scale", () => {

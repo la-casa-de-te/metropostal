@@ -1,4 +1,4 @@
-import React, { type PropsWithChildren } from "react"
+import type { PropsWithChildren } from "react"
 import { Link } from "gatsby"
 import { useSiteTitle } from "./SiteHead"
 import Header from "./Header"
@@ -29,7 +29,7 @@ export default function Layout({ children, mainClassName = "page", pathname }: P
   const siteTitle = useSiteTitle()
   return (
     <>
-      <Header />
+      <Header siteTitle={siteTitle} />
       <main className={mainClassName}>{children}</main>
       <footer>
         <span>{motto}</span>

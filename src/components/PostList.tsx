@@ -1,4 +1,3 @@
-import React from "react"
 import { graphql, Link } from "gatsby"
 import "@fontsource/lato/latin-400.css"
 import "@fontsource/neuton/latin-700.css"
@@ -31,8 +30,7 @@ export default function PostList({ posts, heading: Heading }: {
               {frontmatter?.date && (
                 <>{" "}<time dateTime={frontmatter.date}>{frontmatter.displayDate}</time></>
               )}
-              {frontmatter?.categories?.length ? " — " : null}
-              {frontmatter?.categories?.join(" / ")}
+              {frontmatter?.categories?.length ? ` — ${frontmatter.categories.join(" / ")}` : null}
             </div>
             {fields.preview && <p lang={fields.lang}>{fields.preview}</p>}
           </Link>

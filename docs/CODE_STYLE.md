@@ -2,6 +2,8 @@
 
 Use two spaces, double quotes and no trailing semicolons in JavaScript and
 TypeScript. Keep Gatsby configuration in CommonJS and use ES modules in `src`.
+Gatsby and TypeScript use the automatic JSX runtime. Import React hooks and
+types as needed.
 
 - Name React components in PascalCase. Use lowercase hyphenated page filenames
   because Gatsby uses them in URLs.

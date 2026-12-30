@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import type { PageProps } from "gatsby"
 import SiteHead from "../components/SiteHead"
 import Layout from "../components/Layout"
@@ -55,7 +55,7 @@ export default function TodoPage({ location }: PageProps) {
     }
   }
 
-  function addTask(event: React.FormEvent<HTMLFormElement>) {
+  function addTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const text = draft.trim()
     if (!text || storage === "loading") return

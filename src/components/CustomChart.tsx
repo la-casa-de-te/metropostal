@@ -1,4 +1,3 @@
-import React from "react"
 import { chartData } from "../lib/chart"
 
 type ChartProps = {

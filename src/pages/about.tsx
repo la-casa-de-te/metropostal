@@ -1,4 +1,3 @@
-import React from "react"
 import { StaticImage } from "gatsby-plugin-image"
 import { Link, type PageProps } from "gatsby"
 import SiteHead from "../components/SiteHead"

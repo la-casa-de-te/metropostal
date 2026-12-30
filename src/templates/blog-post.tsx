@@ -1,4 +1,3 @@
-import React from "react"
 import { graphql, Link, type PageProps } from "gatsby"
 import { GatsbyImage, type IGatsbyImageData } from "gatsby-plugin-image"
 import SiteHead from "../components/SiteHead"
@@ -7,7 +6,7 @@ import { postLanguageNames, type PostLanguage } from "../lib/post-languages"
 
 type Data = {
   mdx: {
-    fields: { lang: PostLanguage; preview: string }
+    fields: { lang: PostLanguage; preview: string; title: string }
     translation: { fields: { lang: PostLanguage; postPath: string } } | null
     frontmatter?: {
       date?: string
@@ -17,9 +16,8 @@ type Data = {
     }
   }
 }
-type AdjacentPost = { postPath: string; title: string; lang: string }
+type AdjacentPost = { postPath: string; title: string; lang: PostLanguage }
 type PostProps = PageProps<Data, {
-  title: string
   previous: AdjacentPost | null
   next: AdjacentPost | null
 }>
@@ -32,7 +30,7 @@ export default function BlogPost({ data, pageContext, location, children }: Post
     <Layout pathname={location.pathname}>
       <article className="blog-post" lang={fields.lang}>
         <header className="blog-post-header">
-          <h1>{pageContext.title}{translation && ` (${postLanguageNames[fields.lang]})`}</h1>
+          <h1>{fields.title}{translation && ` (${postLanguageNames[fields.lang]})`}</h1>
           {meta?.date && <time lang="en" dateTime={meta.date}>{meta.displayDate}</time>}
           {translation && (
             <nav aria-label="Post language" lang="en" className="mt-2 text-right">
@@ -53,10 +51,13 @@ export default function BlogPost({ data, pageContext, location, children }: Post
         </div>
         {(previous || next) && (
           <nav className="blog-post-nav blog-post-content" aria-label="Post navigation" lang="en">
-            {([["previous", previous], ["next", next]] as const).map(([direction, post]) => post && (
-              <Link key={direction} to={post.postPath} rel={direction === "previous" ? "prev" : "next"}>
-                <span aria-hidden="true">{direction === "previous" ? "←" : "→"}</span>
-                <span className="sr-only">{direction === "previous" ? "Previous post" : "Next post"}: </span>
+            {([
+              { rel: "prev", post: previous, arrow: "←", label: "Previous post" },
+              { rel: "next", post: next, arrow: "→", label: "Next post" },
+            ]).map(({ rel, post, arrow, label }) => post && (
+              <Link key={rel} to={post.postPath} rel={rel}>
+                <span aria-hidden="true">{arrow}</span>
+                <span className="sr-only">{label}: </span>
                 <span className="blog-post-nav-title" lang={post.lang}>{post.title}</span>
               </Link>
             ))}
@@ -67,14 +68,14 @@ export default function BlogPost({ data, pageContext, location, children }: Post
   )
 }
 
-export const Head = ({ pageContext, data }: Pick<PostProps, "pageContext" | "data">) => (
-  <SiteHead title={pageContext.title} description={data.mdx.fields.preview} />
+export const Head = ({ data }: Pick<PostProps, "data">) => (
+  <SiteHead title={data.mdx.fields.title} description={data.mdx.fields.preview} />
 )
 
 export const query = graphql`
   query BlogPost($id: String!) {
     mdx(id: { eq: $id }) {
-      fields { lang preview }
+      fields { lang preview title }
       translation { fields { lang postPath } }
       frontmatter {
         date(formatString: "YYYY-MM-DD")

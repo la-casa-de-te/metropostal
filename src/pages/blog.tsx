@@ -1,9 +1,7 @@
-import SiteHead from "../components/SiteHead"
-import Layout from "../components/Layout"
-import React from "react"
 import { graphql, type PageProps } from "gatsby"
-
+import Layout from "../components/Layout"
 import PostList, { type PostListData } from "../components/PostList"
+import SiteHead from "../components/SiteHead"
 
 export default function BlogPage({ data, location }: PageProps<PostListData>) {
   return (
