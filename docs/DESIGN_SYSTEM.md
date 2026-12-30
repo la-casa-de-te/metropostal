@@ -44,9 +44,9 @@ uses `flex items-center justify-between` to align its title and link.
 
 | Role | Utility | Value |
 | --- | --- | --- |
-| Background | `bg-ink` | #0e1317 |
-| Links and ornaments | `text-gold` | #e2bf85 |
-| Headings | `text-ivory` | #faf0da |
+| Background | `bg-ink` | #0e1317 dark, #f5eee0 light |
+| Links and ornaments | `text-gold` | #e2bf85 dark, #75501f light |
+| Headings | `text-ivory` | #faf0da dark, #2e2423 light |
 | Display type | `font-display` | Avenir Next with sans-serif fallbacks |
 | Navigation | `font-caps` | System sans-serif with uppercase letter spacing |
 
@@ -60,7 +60,7 @@ Use Trebuchet MS with a system sans-serif fallback for blog post prose. Use the
 system sans-serif for other body copy. Keep prose within the 44rem page column
 and use the wider 62rem entries layout for the homepage list.
 
-The homepage, blog index and React Apps index pair deep teal (#193C40) with aubergine cards
+In dark mode, the homepage, blog index and React Apps index pair deep teal (#193C40) with aubergine cards
 (#493449, #563D51 on hover or focus). Use amber metadata (#DEB271), peach
 headings (#E3BC9F) and rose parchment text (#CFBBB5). Keep Metromental’s
 Neuton bold card titles and Lato body text. The blog and React Apps indexes use a 64.5rem
@@ -68,8 +68,11 @@ maximum width.
 
 ## Palette scope
 
-Use the illustration palette for artwork. The shared UI tokens on `:root`
-govern article pages, About, the to-do list and the 404 page. Pages containing
-`.entry-list` override the background, accent and heading tokens on `body`
-and define `--card`, `--card-active` and `--parchment` for the listing palette.
-Use those variables when styling cards so hover and keyboard focus stay in sync.
+Use the illustration palette for artwork. The homepage inscription keeps its
+dark backdrop and light lettering in both themes. The shared UI tokens on
+`:root` govern article pages, About, the to-do list and the 404 page.
+`data-theme="light"` on the document root selects the light palette. Pages
+containing `.entry-list` override the background, accent, heading and text tokens
+on `body` and define `--card` and `--card-active`. Light listings pair a pale sage
+background (#EDF0E9) with rose cards (#ECE0E3, #E4D3DA on hover or focus).
+Use these variables when styling cards so hover and keyboard focus stay in sync.

@@ -2,6 +2,7 @@ import React, { type PropsWithChildren } from "react"
 import { Link } from "gatsby"
 import { useSiteTitle } from "./SiteHead"
 import Header from "./Header"
+import ThemeToggle from "./ThemeToggle"
 import "../styles/tailwind.css"
 import "../styles/global.css"
 
@@ -34,7 +35,10 @@ export default function Layout({ children, home, pathname }: PropsWithChildren<{
       <main className={home ? "home" : "page"}>{children}</main>
       <footer>
         <span>{motto}</span>
-        <Link to="/about/">About {siteTitle}</Link>
+        <div className="footer-actions">
+          <Link to="/about/">About {siteTitle}</Link>
+          <ThemeToggle />
+        </div>
       </footer>
     </>
   )

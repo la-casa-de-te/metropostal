@@ -1,3 +1,20 @@
+.todo {
+  --task-border: #77664e;
+  --task-action: #765728;
+  --task-disabled: #485052;
+  --task-delete: #efaa93;
+  --task-done: #a69f94;
+  --task-divider: #504632;
+}
+
+:root[data-theme="light"] .todo {
+  --task-border: #927b60;
+  --task-disabled: #6c6256;
+  --task-delete: #863e32;
+  --task-done: #6e6054;
+  --task-divider: #ae9981;
+}
+
 .todo form, .todo li, .todo label {
   display: flex;
   align-items: center;
@@ -12,19 +29,19 @@
 
 .todo button, .todo form input {
   font: inherit;
-  border: 1px solid #77664e;
+  border: 1px solid var(--task-border);
   border-radius: 0.4rem;
   padding: 0.45rem 0.75rem;
 }
 
 .todo button {
   cursor: pointer;
-  background: #765728;
+  background: var(--task-action);
   color: white;
 }
 
 .todo button:disabled {
-  background: #485052;
+  background: var(--task-disabled);
   cursor: default;
 }
 
@@ -34,19 +51,19 @@
 }
 
 .todo li {
-  border-top: 1px solid #504632;
+  border-top: 1px solid var(--task-divider);
   padding: 0.6rem 0;
 }
 
 .todo li button {
   background: transparent;
   border: none;
-  color: #efaa93;
+  color: var(--task-delete);
   font-size: 1rem;
 }
 
 .todo input[type="checkbox"] {
-  accent-color: #765728;
+  accent-color: var(--task-action);
   width: 1.2rem;
   height: 1.2rem;
   flex-shrink: 0;
@@ -54,5 +71,5 @@
 
 .todo input:checked + span {
   text-decoration: line-through;
-  color: #a69f94;
+  color: var(--task-done);
 }
