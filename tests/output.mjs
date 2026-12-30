@@ -6,8 +6,8 @@ const read = path => readFileSync("public/" + path, "utf8")
 const posts = path => JSON.parse(read("page-data/" + path + "/page-data.json")).result.data.allMdx.nodes
 const blog = posts("blog")
 
-test("the homepage shows the first three entries in chronological index order", () => {
-  assert.deepEqual(posts("index"), blog.slice(0, 3))
+test("the homepage shows the first five posts in blog index order", () => {
+  assert.deepEqual(posts("index"), blog.slice(0, 5))
   const sorted = [...blog].sort((a, b) =>
     (b.frontmatter?.date ?? "").localeCompare(a.frontmatter?.date ?? "") ||
     a.fields.postPath.localeCompare(b.fields.postPath))
@@ -15,12 +15,25 @@ test("the homepage shows the first three entries in chronological index order", 
 })
 
 test("pages have a document language, one heading, and descriptive metadata", () => {
-  for (const path of ["", "blog/", "react-apps/", "todo/", "about/", "404/",
+  for (const path of ["", "blog/", "about/", "404/",
     ...blog.map(post => post.fields.postPath.slice(1))]) {
     const html = read(path + "index.html")
     assert.match(html, /<html[^>]* lang="en"/, path)
     assert.match(html, /<meta name="description" content="[^"]+"/, path)
     assert.equal(html.match(/<h1\b/g)?.length, 1, path)
+  }
+})
+
+test("public navigation leads to the blog and About, and app routes are unpublished", () => {
+  const home = read("index.html")
+  const nav = home.match(/<nav[^>]*aria-label="Main"[^>]*>(.*?)<\/nav>/)?.[1] ?? ""
+  assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), [
+    "/", "/blog/", "/about/",
+  ])
+  assert.match(home, /href="\/blog\/">All posts/)
+  for (const path of ["react-apps", "todo"]) {
+    assert.equal(existsSync(`public/${path}/index.html`), false, path)
+    assert.equal(existsSync(`public/page-data/${path}/page-data.json`), false, path)
   }
 })
 

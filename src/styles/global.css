@@ -39,6 +39,7 @@
 }
 
 .page, .entries { margin: auto; width: min(89%, 44rem); padding: 4rem 0 6rem; }
+.listing-width { width: min(89%, 64.5rem); }
 .page { min-height: 54vh; }
 .page li { margin-bottom: .75rem; }
 .page:has(> .blog-post) { width: 89%; }
@@ -114,7 +115,6 @@ body:has(.entry-list) {
   --card-active: #e4d3da;
   --text: #493b43;
 }
-.page:has(> .entry-list) { width: min(89%, 64.5rem); }
 .entry-list { display: grid; gap: 30px; }
 .entry-card {
   display: block;
@@ -140,9 +140,7 @@ body:has(.entry-list) {
 }
 .entry-meta { color: var(--gold); font-size: .7875rem; line-height: 1.94rem; }
 .entry-card p { margin: 1rem 0 0; }
-.page .apps-illustration, .page .lost-windmill { display: block; margin: 2rem auto 0; }
-.page .apps-illustration { width: min(100%, 28rem); background: #b8a27a; }
-.page .lost-windmill { width: min(100%, 12rem); }
+.page .lost-windmill { display: block; width: min(100%, 12rem); margin: 2rem auto 0; }
 
 .site-nav, footer {
   display: flex;
@@ -179,50 +177,38 @@ body:has(.entry-list) {
 }
 :root[data-theme="light"] .crest { mix-blend-mode: normal; }
 
-.frontispiece { position: relative; isolation: isolate; }
-.frontispiece .gatsby-image-wrapper { display: block; max-height: 84vh; }
-.frontispiece [data-main-image] { opacity: 1 !important; transition: none !important; }
-.inscription {
-  --ink: #193c40;
+.frontispiece {
   --gold: #deb271;
   --ivory: #e3bc9f;
+  position: relative;
+  isolation: isolate;
+  background: #141c20;
+  border-bottom: var(--line);
+}
+.frontispiece .frontispiece-art {
+  position: absolute;
+  inset: 0 0 0 30%;
+  z-index: -1;
+}
+.frontispiece-art::after {
+  content: "";
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: end;
-  background: linear-gradient(transparent 44%, #070b1044 60%, #0b1015e3 84%, var(--ink));
-  text-align: center;
-  text-shadow: 0 2px 12px #000;
+  background: linear-gradient(90deg, #141c20, #141c2080 54%, #141c2026);
 }
-.inscription h1 { font-size: min(5vw, 5.4rem, 8vh); margin: .15em 0 .3em; }
+.inscription { margin-inline: auto; padding-block: clamp(2.25rem, 5vw, 4.25rem); }
+.inscription h1 { max-width: 12em; font-size: clamp(2rem, 4.5vw, 3.5rem); margin: 0 0 .35em; }
 .inscription em { color: var(--gold); }
 .inscription p {
-  margin: 0 0 min(3.5vw, 5vh);
-  font: 500 clamp(.8rem, 1.15vw, 1.15rem)/1.6 var(--caps);
+  margin: 0;
+  font: 500 clamp(.75rem, 1.15vw, .95rem)/1.6 var(--caps);
   text-transform: uppercase;
   letter-spacing: .12em;
   color: var(--ivory);
 }
-.ornament { display: flex; align-items: center; gap: .65rem; color: var(--gold); line-height: 1; }
-.ornament::before, .ornament::after {
-  content: "";
-  width: 7rem;
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--gold));
-}
-.ornament::after { transform: rotate(180deg); }
-.entries { width: min(88%, 62rem); padding-top: 3rem; }
-.entries-with-art {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
-  align-items: start;
-  gap: 2rem;
-}
-.entries-with-art > .gatsby-image-wrapper { margin-top: 1rem; }
+.entries { padding-top: clamp(1.5rem, 4vw, 2.75rem); }
 .section-heading { margin-bottom: 1.6rem; border-bottom: var(--line); }
-.section-heading h2 { margin: 0 0 .55em; }
+.section-heading h2 { margin: 0 0 .55em; font-size: clamp(1.5rem, 4vw, 2.25rem); }
 footer { border-top: var(--line); padding: 2rem 5%; gap: 1rem; }
 footer > span { font: italic 500 1.3rem var(--display); }
 footer a { white-space: nowrap; }
@@ -247,18 +233,8 @@ footer a { white-space: nowrap; }
   .site-nav { flex-wrap: wrap; font-size: clamp(.7rem, 3vw, .9rem); letter-spacing: .035em; padding: .65rem 4%; }
   .site-nav .site-name { font-size: 4.4vw; gap: .4rem; }
   .crest { width: 10vw; }
-  .inscription {
-    position: relative;
-    margin-top: -16vw;
-    padding: 12vw 4% 0;
-    background: linear-gradient(transparent, var(--ink) 16vw);
-  }
-  .inscription h1 { font-size: 7.4vw; }
-  .inscription em { display: block; }
-  .inscription p { max-width: 26em; font-size: .76rem; }
-  .entries-with-art { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .entries-with-art > .gatsby-image-wrapper { width: min(65%, 14rem); margin-inline: auto; }
-  .section-heading h2 { font-size: 1.65rem; }
+  .frontispiece .frontispiece-art { left: 15%; }
+  .frontispiece-art::after { background: linear-gradient(90deg, #141c20, #141c20b3); }
   .section-heading a { font-size: .75rem; }
   footer { flex-direction: column; text-align: center; }
 }

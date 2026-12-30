@@ -40,7 +40,7 @@ This style guide establishes a cohesive, reproducible visual language for **metr
 ## Current Tailwind implementation
 
 Use Tailwind 4 utilities for layout and spacing. The homepage section heading
-uses `flex items-center justify-between` to align its title and link.
+uses `flex items-baseline justify-between` to align its title and link.
 
 | Role | Utility | Value |
 | --- | --- | --- |
@@ -58,19 +58,18 @@ Unlayered page and component selectors still take precedence over utilities.
 
 Use Trebuchet MS with a system sans-serif fallback for blog post prose. Use the
 system sans-serif for other body copy. Keep prose within the 44rem page column
-and use the wider 62rem entries layout for the homepage list.
+and use the wider 64.5rem listing layout for the homepage and archive.
 
-In dark mode, the homepage, blog index and React Apps index pair deep teal (#193C40) with aubergine cards
+In dark mode, the homepage and blog archive pair deep teal (#193C40) with aubergine cards
 (#493449, #563D51 on hover or focus). Use amber metadata (#DEB271), peach
 headings (#E3BC9F) and rose parchment text (#CFBBB5). Keep Metromental’s
-Neuton bold card titles and Lato body text. The blog and React Apps indexes use a 64.5rem
-maximum width.
+Neuton bold card titles and Lato body text.
 
 ## Palette scope
 
 Use the illustration palette for artwork. The homepage inscription keeps its
 dark backdrop and light lettering in both themes. The shared UI tokens on
-`:root` govern article pages, About, the to-do list and the 404 page.
+`:root` govern article pages, About and the 404 page.
 `data-theme="light"` on the document root selects the light palette. Pages
 containing `.entry-list` override the background, accent, heading and text tokens
 on `body` and define `--card` and `--card-active`. Light listings pair a pale sage

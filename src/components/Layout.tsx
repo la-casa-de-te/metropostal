@@ -10,8 +10,6 @@ const pageMottos = new Map([
   ["", "The Measure of the Machine; The Madness of the Soul"],
   ["/about", "Every bargain leaves a mark in the ledger."],
   ["/blog", "The mills turn. The logbook stays open."],
-  ["/react-apps", "Who winds the clock that governs us?"],
-  ["/todo", "The gears keep turning after the bells fall silent."],
   ["/404", "Even an astrolabe can lose its bearings."],
 ])
 
@@ -21,8 +19,8 @@ const postMottos = [
   "The stars keep time beyond the reach of gears.",
 ]
 
-export default function Layout({ children, home, pathname }: PropsWithChildren<{
-  home?: boolean
+export default function Layout({ children, mainClassName = "page", pathname }: PropsWithChildren<{
+  mainClassName?: string
   pathname: string
 }>) {
   const route = pathname.replace(/\/$/, "")
@@ -31,8 +29,8 @@ export default function Layout({ children, home, pathname }: PropsWithChildren<{
   const siteTitle = useSiteTitle()
   return (
     <>
-      <Header route={route} />
-      <main className={home ? "home" : "page"}>{children}</main>
+      <Header />
+      <main className={mainClassName}>{children}</main>
       <footer>
         <span>{motto}</span>
         <div className="footer-actions">

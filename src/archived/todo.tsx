@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react"
 import type { PageProps } from "gatsby"
 import SiteHead from "../components/SiteHead"
 import Layout from "../components/Layout"
-import "../styles/todo.css"
+import "./todo.css"
 
 import {
   nextTaskId, persistTasks, readTasks, storageKey, type StorageStatus, type Task,

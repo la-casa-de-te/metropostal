@@ -1,6 +1,6 @@
 # Metrolog
 
-Metrolog is the site published from the `metropostal` repository. See the
+Metrolog is a blog of essays and poems in English and Spanish. See the
 [architecture guide](docs/ARCHITECTURE.md) for routes and data flow.
 
 Use Node.js 24. With nvm, run `nvm install` and `nvm use` from the project root
@@ -15,8 +15,9 @@ http://localhost:4200.
   StaticImage for optimized raster images with a fixed source path.
 - Use `src/components/` for reusable UI and MDX components.
   Layout loads Header and `src/styles/global.css`. Add @font-face rules there.
-- Put standalone React routes in `src/pages/`. For example,
-  `about.tsx` serves `/about/`. Reserve `/blog/` for posts.
+- Put public site pages in `src/pages/`. The full archive lives at `/blog/`
+  and the About page lives at `/about/`. Gatsby generates individual post
+  routes under `/blog/` from `src/posts/`.
 - Edit `src/templates/blog-post.tsx` for shared article markup.
   Gatsby generates `public/` and `.cache/` during builds.
 
@@ -28,7 +29,7 @@ The MDX plugin also compiles `.md` files. Root `src/posts/index.md` and
 `src/posts/index.mdx` are rejected. Use a named slug for every post.
 The blog index lists newest posts first,
 uses URL order for date ties, and lists undated posts last. The homepage shows
-the first three posts in that same order.
+the first five posts in that same order.
 
 For the example below, put `hero.jpg` beside `src/posts/notes/index.mdx`. Both hero
 fields are optional. Gatsby Image generates responsive sizes. The template

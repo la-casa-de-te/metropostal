@@ -2,7 +2,7 @@ import React from "react"
 import { Link } from "gatsby"
 import { useSiteTitle } from "./SiteHead"
 
-export default function Header({ route }: { route: string }) {
+export default function Header() {
   const siteTitle = useSiteTitle()
   return (
     <header>
@@ -12,8 +12,7 @@ export default function Header({ route }: { route: string }) {
           {siteTitle}
         </Link>
         <Link to="/blog/" activeClassName="active" partiallyActive>Blog</Link>
-        <span aria-hidden="true">✧</span>
-        <Link to="/react-apps/" activeClassName="active" className={route === "/todo" ? "active" : undefined}>React Apps</Link>
+        <Link to="/about/" activeClassName="active">About</Link>
       </nav>
     </header>
   )

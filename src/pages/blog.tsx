@@ -7,7 +7,7 @@ import PostList, { type PostListData } from "../components/PostList"
 
 export default function BlogPage({ data, location }: PageProps<PostListData>) {
   return (
-    <Layout pathname={location.pathname}>
+    <Layout pathname={location.pathname} mainClassName="page listing-width">
       <h1>Blog</h1>
       <PostList posts={data.allMdx.nodes} heading="h2" />
     </Layout>

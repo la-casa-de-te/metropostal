@@ -1,7 +1,8 @@
 import React from "react"
-import { graphql } from "gatsby"
+import { graphql, Link } from "gatsby"
+import "@fontsource/lato/latin-400.css"
+import "@fontsource/neuton/latin-700.css"
 import { postLanguageNames, type PostLanguage } from "../lib/post-languages"
-import EntryList from "./EntryList"
 
 export type PostListData = {
   allMdx: {
@@ -13,29 +14,32 @@ export type PostListData = {
   }
 }
 
-export default function PostList({ posts, heading }: {
+export default function PostList({ posts, heading: Heading }: {
   posts: PostListData["allMdx"]["nodes"]
   heading: "h2" | "h3"
 }) {
-  const entries = posts.map(({ fields, frontmatter, translation }) => ({
-    lang: fields.lang,
-    path: fields.postPath,
-    title: fields.title,
-    languageLabel: translation ? postLanguageNames[fields.lang] : undefined,
-    description: fields.preview,
-    metadata: (
-      <>
-        {fields.wordCount} Words.
-        {frontmatter?.date && (
-          <>{" "}<time dateTime={frontmatter.date}>{frontmatter.displayDate}</time></>
-        )}
-        {frontmatter?.categories?.length ? " — " : null}
-        {frontmatter?.categories?.join(" / ")}
-      </>
-    ),
-  }))
-
-  return <EntryList entries={entries} heading={heading} />
+  return (
+    <div className="entry-list">
+      {posts.map(({ fields, frontmatter, translation }) => (
+        <article key={fields.postPath}>
+          <Link className="entry-card" to={fields.postPath}>
+            <Heading lang={fields.lang}>
+              {fields.title}{translation && ` (${postLanguageNames[fields.lang]})`}
+            </Heading>
+            <div className="entry-meta">
+              {fields.wordCount} Words.
+              {frontmatter?.date && (
+                <>{" "}<time dateTime={frontmatter.date}>{frontmatter.displayDate}</time></>
+              )}
+              {frontmatter?.categories?.length ? " — " : null}
+              {frontmatter?.categories?.join(" / ")}
+            </div>
+            {fields.preview && <p lang={fields.lang}>{fields.preview}</p>}
+          </Link>
+        </article>
+      ))}
+    </div>
+  )
 }
 
 export const query = graphql`

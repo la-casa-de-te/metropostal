@@ -14,9 +14,9 @@ export default function About({ location }: PageProps) {
       <p>Don Quixote saw giants where others saw windmills. Faust wanted to know
         everything and nearly signed away his soul. I think of both whenever a
         new machine asks me to accept its terms.</p>
-      <p>Here I keep two records of that encounter. In the <Link to="/blog/">logbook</Link>,
-        I write about who builds the machines and who gets to set their terms.
-        In <Link to="/react-apps/">React Apps</Link>, I try my hand at building a few.</p>
+      <p>In the <Link to="/blog/">logbook</Link>, I write about who builds the machines,
+        who gets to set their terms, and what happens when we live by them. The essays
+        and poems are in English and Spanish.</p>
       <section className="character-studies">
         <h2>Don Faust character studies</h2>
         <div className="study-grid">
@@ -40,5 +40,5 @@ export default function About({ location }: PageProps) {
 
 export const Head = () => (
   <SiteHead title="About"
-    description="Meet Don Faust and explore the ideas behind the logbook and its React apps." />
+    description="Meet Don Faust and explore the ideas behind Metrolog’s essays and poems." />
 )

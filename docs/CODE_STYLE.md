@@ -10,7 +10,7 @@ TypeScript. Keep Gatsby configuration in CommonJS and use ES modules in `src`.
 - Use complete Tailwind class names in JSX. For conditional styles, select
   between complete strings so Tailwind can detect each utility.
 - Keep shared typography in `src/styles/global.css`. Scope page-specific CSS
-  under a wrapper, following the `.todo` example in `src/styles/todo.css`.
+  under a wrapper, such as `.blog-post` for articles.
 
 Keep pure validation and transformation functions in `src/lib`. Validate
 browser storage at runtime before treating it as typed data. Share GraphQL

@@ -9,27 +9,21 @@ import PostList, { type PostListData } from "../components/PostList"
 
 export default function HomePage({ data, location }: PageProps<PostListData>) {
   return (
-    <Layout home pathname={location.pathname}>
-      <section className="frontispiece">
-        <StaticImage src="../assets/windmills.png" alt="An armored rider on a mechanical horse levels his lance at towering windmills under a crescent moon."
-          layout="fullWidth" loading="eager" quality={94} placeholder="none" />
-        <div className="inscription">
-          <div className="ornament" aria-hidden="true">✦</div>
+    <Layout pathname={location.pathname} mainClassName="home">
+      <div className="frontispiece">
+        <StaticImage className="frontispiece-art" src="../assets/windmills.png" alt=""
+          layout="fullWidth" loading="eager" placeholder="none" />
+        <div className="inscription listing-width">
           <h1>Tilting at <em>Algorithmic Windmills</em></h1>
           <p>A Faustian Logbook for the Digital Wasteland</p>
         </div>
-      </section>
-      <section className="entries">
-        <div className="section-heading flex items-center justify-between">
-          <h2>From the Logbook</h2>
+      </div>
+      <section className="entries listing-width" aria-labelledby="latest-posts">
+        <div className="section-heading flex items-baseline justify-between gap-3">
+          <h2 id="latest-posts">Latest posts</h2>
           <Link to="/blog/">All posts →</Link>
         </div>
-        <div className="entries-with-art">
-          <PostList posts={data.allMdx.nodes} heading="h3" />
-          <StaticImage src="../assets/don-faust-armored-figure.png"
-            alt="Don Faust in weathered armor and a tattered cloak, holding a spiral lance"
-            width={320} placeholder="none" />
-        </div>
+        <PostList posts={data.allMdx.nodes} heading="h3" />
       </section>
     </Layout>
   )
@@ -43,7 +37,7 @@ export const Head = () => (
 export const query = graphql`
   query HomePage {
     allMdx(
-      limit: 3
+      limit: 5
       sort: [
         { fields: { hasDate: DESC } }
         { frontmatter: { date: DESC } }
