@@ -49,3 +49,25 @@ test("post navigation links to adjacent entries in blog index order", () => {
     assert.deepEqual(links, expected, fields.postPath)
   }
 })
+
+test("only translated posts have language labels and reciprocal switch links", () => {
+  const translations = new Map([
+    ["/blog/sinestesia-english/", { name: "English", otherLang: "es", otherPath: "/blog/sinestesia-espanol/" }],
+    ["/blog/sinestesia-espanol/", { name: "Español", otherLang: "en", otherPath: "/blog/sinestesia-english/" }],
+  ])
+  const index = read("blog/index.html").replaceAll("<!-- -->", "")
+  for (const { fields } of blog) {
+    const html = read(fields.postPath.slice(1) + "index.html").replaceAll("<!-- -->", "")
+    const switcher = html.match(/<nav[^>]*aria-label="Post language"[^>]*>(.*?)<\/nav>/)?.[1]
+    const translation = translations.get(fields.postPath)
+    if (translation) {
+      const title = `Sinestesia (${translation.name})`
+      assert.ok(index.includes(`${title}</h2>`), fields.postPath)
+      assert.ok(html.includes(`${title}</h1>`), fields.postPath)
+      assert.ok(switcher?.includes(`href="${translation.otherPath}"`), fields.postPath)
+      assert.ok(switcher?.includes(`hrefLang="${translation.otherLang}"`), fields.postPath)
+    } else {
+      assert.equal(switcher, undefined, fields.postPath)
+    }
+  }
+})

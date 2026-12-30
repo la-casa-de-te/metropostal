@@ -96,9 +96,11 @@ exports.createSchemaCustomization = ({ actions }) => {
     type Mdx implements Node {
       frontmatter: MdxFrontmatter
       fields: MdxFields
+      translation: Mdx
     }
     type MdxFrontmatter {
       title: String
+      translationGroup: String
       date: Date @dateformat
       categories: [String!]
       hero: File @fileByRelativePath
@@ -113,4 +115,27 @@ exports.createSchemaCustomization = ({ actions }) => {
       title: String
     }
   `)
+}
+
+exports.createResolvers = ({ createResolvers }) => {
+  createResolvers({
+    Mdx: {
+      translation: {
+        resolve(source, args, { nodeModel }) {
+          const group = source.frontmatter?.translationGroup
+          if (!group || !source.fields?.postPath) return null
+
+          return nodeModel.findOne({
+            type: "Mdx",
+            query: {
+              filter: {
+                frontmatter: { translationGroup: { eq: group } },
+                fields: { postPath: { ne: null }, lang: { ne: source.fields.lang } },
+              },
+            },
+          })
+        },
+      },
+    },
+  })
 }

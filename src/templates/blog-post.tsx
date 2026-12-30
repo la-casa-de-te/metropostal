@@ -3,10 +3,12 @@ import { graphql, Link, type PageProps } from "gatsby"
 import { GatsbyImage, type IGatsbyImageData } from "gatsby-plugin-image"
 import SiteHead from "../components/SiteHead"
 import Layout from "../components/Layout"
+import { postLanguageNames, type PostLanguage } from "../lib/post-languages"
 
 type Data = {
   mdx: {
-    fields: { lang: string; preview: string }
+    fields: { lang: PostLanguage; preview: string }
+    translation: { fields: { lang: PostLanguage; postPath: string } } | null
     frontmatter?: {
       date?: string
       displayDate?: string
@@ -24,14 +26,26 @@ type PostProps = PageProps<Data, {
 
 export default function BlogPost({ data, pageContext, location, children }: PostProps) {
   const { previous, next } = pageContext
-  const meta = data.mdx.frontmatter
+  const { fields, frontmatter: meta, translation } = data.mdx
   const image = meta?.hero?.childImageSharp?.gatsbyImageData
   return (
     <Layout pathname={location.pathname}>
-      <article className="blog-post" lang={data.mdx.fields.lang}>
+      <article className="blog-post" lang={fields.lang}>
         <header className="blog-post-header">
-          <h1>{pageContext.title}</h1>
+          <h1>{pageContext.title}{translation && ` (${postLanguageNames[fields.lang]})`}</h1>
           {meta?.date && <time lang="en" dateTime={meta.date}>{meta.displayDate}</time>}
+          {translation && (
+            <nav aria-label="Post language" lang="en" className="mt-2 text-right">
+              <span>Read in </span>
+              <Link
+                to={translation.fields.postPath}
+                hrefLang={translation.fields.lang}
+                lang={translation.fields.lang}
+              >
+                {postLanguageNames[translation.fields.lang]}
+              </Link>
+            </nav>
+          )}
         </header>
         <div className="blog-post-content">
           {image && <GatsbyImage image={image} alt={meta?.heroAlt ?? ""} />}
@@ -61,6 +75,7 @@ export const query = graphql`
   query BlogPost($id: String!) {
     mdx(id: { eq: $id }) {
       fields { lang preview }
+      translation { fields { lang postPath } }
       frontmatter {
         date(formatString: "YYYY-MM-DD")
         displayDate: date(formatString: "MMMM D, YYYY", locale: "en")

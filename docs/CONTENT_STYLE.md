@@ -8,8 +8,9 @@ Create a post at `src/posts/short-slug.mdx` or `src/posts/short-slug/index.mdx`.
 Both produce `/blog/short-slug/`, so choose one. Keep published slugs stable.
 Root `src/posts/index.md` and `src/posts/index.mdx` fail the build. Without a
 title, the template uses the last slug segment. The homepage and full index
-show a preview of up to 118 characters, a word count and the date when present.
-Add an optional `categories` list in frontmatter to show labels beside the date.
+show a preview of up to 118 characters and one metadata line, such as
+“123 Words. Jan 5, 2026”. The date appears when present. Add an optional
+`categories` list in frontmatter to show labels after the post metadata.
 
 Start with a descriptive frontmatter title. For a post with a local image,
 include the relative path and a description.
@@ -34,6 +35,9 @@ rows display “unavailable” and do not affect the meter scale.
 
 Use `language: "Español"` or `language: "English"` in frontmatter. The short
 codes `es` and `en` also work. Missing language defaults to English.
+For a translated post, set the same unique `translationGroup` on both
+versions and set each version’s language explicitly. The site adds a language
+label and a switch link when it finds the other version.
 `tags` and `para` preserve archive metadata. Write a dedication in the body
 if it should appear on the page.
 
