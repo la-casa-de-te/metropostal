@@ -11,6 +11,8 @@ tags:
     - Fantasy
 ---
 
+import { withPrefix } from "gatsby"
+
 Cuando tenia 19 años vi todas las peliculas del artista chileno Alejandro Jodorosky<br />
 Mis preferidas fueron _Fando y Lis_, y _El Topo_. Su primera y segunda pelicula respectivamente<br />
 La Montaña Sagrada es muy buena. Sin duda La mejor en escenografia<br />
@@ -27,7 +29,7 @@ Y los viejos prefieren la musica clasica y los pequeños placeres de la vida.
 
 ## Intro de Fando Y lis
 
-<video aria-describedby="quote-1" controls preload="none" width="100%" poster="/metromental/fando_y_lis.jpg" src="/metromental/fando_y_lis_intro.mp4" aria-label="Intro de Fando y Lis" />
+<video aria-describedby="quote-1" controls preload="none" width="100%" poster={withPrefix("/metromental/fando_y_lis.jpg")} src={withPrefix("/metromental/fando_y_lis_intro.mp4")} aria-label="Intro de Fando y Lis" />
 
 <div id="quote-1">
 
@@ -45,7 +47,7 @@ Y los viejos prefieren la musica clasica y los pequeños placeres de la vida.
 
 ## Intro de El Topo
 
-<video aria-describedby="quote-2" controls preload="none" width="100%" src="/metromental/el_topo_intro.mp4" aria-label="El Topo" />
+<video aria-describedby="quote-2" controls preload="none" width="100%" src={withPrefix("/metromental/el_topo_intro.mp4")} aria-label="El Topo" />
 
 <div id="quote-2">
 
@@ -57,7 +59,7 @@ Y los viejos prefieren la musica clasica y los pequeños placeres de la vida.
 
 ## Ending de Fando y Lis
 
-<video aria-describedby="quote-3" controls preload="none" width="100%" src="/metromental/fandy_y_lis_ending.mp4" aria-label="final de fando y lis" />
+<video aria-describedby="quote-3" controls preload="none" width="100%" src={withPrefix("/metromental/fandy_y_lis_ending.mp4")} aria-label="final de fando y lis" />
 
 <div id="quote-3">
 

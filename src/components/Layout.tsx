@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from "react"
-import { Link } from "gatsby"
+import { Link, withPrefix } from "gatsby"
 import { useSiteTitle } from "./SiteHead"
 import Header from "./Header"
 import ThemeToggle from "./ThemeToggle"
@@ -23,7 +23,9 @@ export default function Layout({ children, mainClassName = "page", pathname }: P
   mainClassName?: string
   pathname: string
 }>) {
-  const route = pathname.replace(/\/$/, "")
+  const base = withPrefix("/")
+  const path = pathname.startsWith(base) ? pathname.slice(base.length - 1) : pathname
+  const route = path.replace(/\/$/, "")
   const motto = pageMottos.get(route) ?? postMottos[route.length % postMottos.length]
 
   const siteTitle = useSiteTitle()

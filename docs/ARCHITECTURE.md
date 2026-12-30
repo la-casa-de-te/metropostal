@@ -39,3 +39,13 @@ the title and preview on each card.
 `ArticleImages.tsx` wraps fixed image paths in Gatsby StaticImage components
 for MDX. The Metromental originals stay in `static/metromental/` to preserve
 their public URLs. Article readers receive responsive derivatives instead.
+
+## GitHub Pages
+
+The [CI workflow](../.github/workflows/ci.yml) reads the Pages base path
+from GitHub on pushes to main. It passes that path to Gatsby as
+`PAGES_BASE_PATH` and builds with `--prefix-paths`. Keep Gatsby routes and
+GraphQL post paths relative to the site root. Gatsby Link adds the prefix
+automatically. Use `withPrefix` for static media in JSX and MDX.
+The deployment artifact contains the contents of `public/`, including
+`404.html`. See the [setup and preview instructions](../README.md#github-pages).

@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { existsSync, readFileSync } from "node:fs"
 import test from "node:test"
 
+const prefix = process.env.PAGES_BASE_PATH || ""
 const read = path => readFileSync("public/" + path, "utf8")
 const posts = path => JSON.parse(read("page-data/" + path + "/page-data.json")).result.data.allMdx.nodes
 const blog = posts("blog")
@@ -27,10 +28,30 @@ test("pages have a document language, one heading, and descriptive metadata", ()
 test("the site header links home and the blog and About remain accessible", () => {
   const home = read("index.html")
   const header = home.match(/<header class="site-header">(.*?)<\/header>/)?.[1] ?? ""
-  assert.deepEqual([...header.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), ["/"])
+  assert.deepEqual([...header.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), [prefix + "/"])
   assert.match(header, /class="crest"/)
-  assert.match(home, /href="\/blog\/">All posts/)
-  assert.match(home, /<footer>.*href="\/about\/">About /)
+  assert.ok(home.includes(`href="${prefix}/blog/">All posts`))
+  assert.ok(home.split("<footer>")[1]?.includes(`href="${prefix}/about/">About `))
+})
+
+test("Pages serves the 404 page and local resources under the site prefix", () => {
+  const stylesheet = read("index.html").match(/href="([^"]+\.css)"/)?.[1]
+  assert.ok(stylesheet)
+  const css = read(stylesheet.slice(prefix.length + 1))
+  for (const [, url] of css.matchAll(/url\(["']?(\/[^)"']+)/g)) {
+    assert.ok(url.startsWith(prefix + "/"), url)
+    assert.ok(existsSync("public" + url.slice(prefix.length)), url)
+  }
+
+  for (const file of ["404.html", "index.html", "blog/index.html", "about/index.html",
+    ...blog.map(post => post.fields.postPath.slice(1) + "index.html")]) {
+    const html = read(file)
+    assert.ok(html.includes(`url(${prefix}/icons/crest.png)`), file)
+    for (const [, url] of html.matchAll(/(?:href|src|poster)="(\/[^"]*)"/g)) {
+      assert.ok(url.startsWith(prefix + "/"), file + " " + url)
+      assert.ok(existsSync("public" + url.slice(prefix.length)), url)
+    }
+  }
 })
 
 test("app routes are unpublished", () => {
@@ -60,8 +81,8 @@ test("post navigation links to adjacent entries in blog index order", () => {
     const links = [...nav.matchAll(/<a rel="(prev|next)"[^>]*href="([^"]+)"/g)]
       .map(([, rel, href]) => [rel, href])
     const expected = []
-    if (blog[index - 1]) expected.push(["prev", blog[index - 1].fields.postPath])
-    if (blog[index + 1]) expected.push(["next", blog[index + 1].fields.postPath])
+    if (blog[index - 1]) expected.push(["prev", prefix + blog[index - 1].fields.postPath])
+    if (blog[index + 1]) expected.push(["next", prefix + blog[index + 1].fields.postPath])
     assert.deepEqual(links, expected, fields.postPath)
   }
 })
@@ -80,7 +101,7 @@ test("only translated posts have language labels and reciprocal switch links", (
       const title = `Sinestesia (${translation.name})`
       assert.ok(index.includes(`${title}</h2>`), fields.postPath)
       assert.ok(html.includes(`${title}</h1>`), fields.postPath)
-      assert.ok(switcher?.includes(`href="${translation.otherPath}"`), fields.postPath)
+      assert.ok(switcher?.includes(`href="${prefix}${translation.otherPath}"`), fields.postPath)
       assert.ok(switcher?.includes(`hrefLang="${translation.otherLang}"`), fields.postPath)
     } else {
       assert.equal(switcher, undefined, fields.postPath)

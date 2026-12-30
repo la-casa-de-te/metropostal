@@ -180,7 +180,7 @@ footer {
 .crest {
   width: 3.65rem;
   aspect-ratio: 1;
-  background: url(/icons/crest.png) center 30% / 160% no-repeat;
+  background: center 30% / 160% no-repeat;
   border-radius: 50%;
   mix-blend-mode: lighten;
 }

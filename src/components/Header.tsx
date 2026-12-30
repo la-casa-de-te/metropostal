@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Link } from "gatsby"
+import { Link, withPrefix } from "gatsby"
 
 export default function Header({ siteTitle }: { siteTitle: string }) {
   const [hidden, setHidden] = useState(false)
@@ -31,7 +31,8 @@ export default function Header({ siteTitle }: { siteTitle: string }) {
   return (
     <header className="site-header" data-hidden={hidden || undefined}>
       <Link className="site-name" to="/">
-        <span className="crest" aria-hidden="true" />
+        <span className="crest" aria-hidden="true"
+          style={{ backgroundImage: `url(${withPrefix("/icons/crest.png")})` }} />
         {siteTitle}
       </Link>
     </header>

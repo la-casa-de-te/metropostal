@@ -1,4 +1,5 @@
 module.exports = {
+  pathPrefix: process.env.PAGES_BASE_PATH || "/",
   jsxRuntime: "automatic",
   siteMetadata: { title: "Metrolog" },
   plugins: [
