@@ -8,7 +8,7 @@ Run `npm ci` to install locked dependencies and `npm run develop` for local prev
 - `gatsby-config.js` registers the assets and posts directories, image processing,
   MDX and PostCSS. Keep processed images in `src/assets` or alongside a post.
 - `gatsby-node.js` derives each post's title, URL, word count and preview, rejects root index files and duplicate URLs and
-  passes the post ID and title to `src/templates/blog-post.tsx`.
+  passes the post ID, title and adjacent posts in blog index order to `src/templates/blog-post.tsx`.
 - The homepage queries the first three posts in the blog index order. Both
   sort by date descending, then by URL ascending, with undated posts last.
   Check both pages when changing post fields or sorting.

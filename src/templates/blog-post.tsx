@@ -1,5 +1,5 @@
 import React from "react"
-import { graphql, type PageProps } from "gatsby"
+import { graphql, Link, type PageProps } from "gatsby"
 import { GatsbyImage, type IGatsbyImageData } from "gatsby-plugin-image"
 import SiteHead from "../components/SiteHead"
 import Layout from "../components/Layout"
@@ -15,9 +15,15 @@ type Data = {
     }
   }
 }
-type PostProps = PageProps<Data, { title: string }>
+type AdjacentPost = { postPath: string; title: string; lang: string }
+type PostProps = PageProps<Data, {
+  title: string
+  previous: AdjacentPost | null
+  next: AdjacentPost | null
+}>
 
 export default function BlogPost({ data, pageContext, location, children }: PostProps) {
+  const { previous, next } = pageContext
   const meta = data.mdx.frontmatter
   const image = meta?.hero?.childImageSharp?.gatsbyImageData
   return (
@@ -31,6 +37,17 @@ export default function BlogPost({ data, pageContext, location, children }: Post
           {image && <GatsbyImage image={image} alt={meta?.heroAlt ?? ""} />}
           {children}
         </div>
+        {(previous || next) && (
+          <nav className="blog-post-nav blog-post-content" aria-label="Post navigation" lang="en">
+            {([["previous", previous], ["next", next]] as const).map(([direction, post]) => post && (
+              <Link key={direction} to={post.postPath} rel={direction === "previous" ? "prev" : "next"}>
+                <span aria-hidden="true">{direction === "previous" ? "←" : "→"}</span>
+                <span className="sr-only">{direction === "previous" ? "Previous post" : "Next post"}: </span>
+                <span className="blog-post-nav-title" lang={post.lang}>{post.title}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
       </article>
     </Layout>
   )

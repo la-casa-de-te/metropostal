@@ -36,3 +36,16 @@ test("article illustrations survive MDX compilation and use responsive output", 
     assert.doesNotMatch(html, /<img [^>]*src="\/metromental\//)
   }
 })
+
+test("post navigation links to adjacent entries in blog index order", () => {
+  for (const [index, { fields }] of blog.entries()) {
+    const html = read(fields.postPath.slice(1) + "index.html")
+    const nav = html.match(/<nav[^>]*aria-label="Post navigation"[^>]*>(.*?)<\/nav>/)?.[1] ?? ""
+    const links = [...nav.matchAll(/<a rel="(prev|next)"[^>]*href="([^"]+)"/g)]
+      .map(([, rel, href]) => [rel, href])
+    const expected = []
+    if (blog[index - 1]) expected.push(["prev", blog[index - 1].fields.postPath])
+    if (blog[index + 1]) expected.push(["next", blog[index + 1].fields.postPath])
+    assert.deepEqual(links, expected, fields.postPath)
+  }
+})

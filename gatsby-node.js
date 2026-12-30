@@ -50,11 +50,30 @@ exports.onCreateNode = async ({ node, getNode, actions }) => {
   actions.createNodeField({ node, name: "title", value: node.frontmatter?.title || path.basename(slug) })
 }
 
-exports.createPages = async ({ actions, getNodesByType }) => {
+exports.createPages = async ({ actions, graphql }) => {
   const template = path.resolve(__dirname, "src/templates/blog-post.tsx")
   const routes = new Set()
-  for (const post of getNodesByType("Mdx")) {
-    if (!post.fields?.postPath) continue
+  const result = await graphql(`
+    query PostRoutes {
+      allMdx(
+        sort: [
+          { fields: { hasDate: DESC } }
+          { frontmatter: { date: DESC } }
+          { fields: { postPath: ASC } }
+        ]
+        filter: { fields: { postPath: { ne: null } } }
+      ) {
+        nodes {
+          id
+          internal { contentFilePath }
+          fields { postPath title lang }
+        }
+      }
+    }
+  `)
+  if (result.errors) throw result.errors[0]
+  const posts = result.data.allMdx.nodes
+  for (const [index, post] of posts.entries()) {
     if (routes.has(post.fields.postPath)) {
       throw new Error(`Duplicate post URL: ${post.fields.postPath}`)
     }
@@ -62,7 +81,12 @@ exports.createPages = async ({ actions, getNodesByType }) => {
     actions.createPage({
       path: post.fields.postPath,
       component: `${template}?__contentFilePath=${post.internal.contentFilePath}`,
-      context: { id: post.id, title: post.fields.title },
+      context: {
+        id: post.id,
+        title: post.fields.title,
+        previous: posts[index - 1]?.fields ?? null,
+        next: posts[index + 1]?.fields ?? null,
+      },
     })
   }
 }

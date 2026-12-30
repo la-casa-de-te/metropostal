@@ -72,7 +72,9 @@ test("post paths, language, fallback titles and dates", async () => {
   await assert.rejects(fields("bad", "index.mdx"), /Rename/)
   await assert.rejects(hooks.createPages({
     actions: { createPage() {} },
-    getNodesByType: () => [flat, folder].map(fields => ({ fields, internal: {} })),
+    graphql: async () => ({
+      data: { allMdx: { nodes: [flat, folder].map(fields => ({ fields, internal: {} })) } },
+    }),
   }), /Duplicate post URL/)
 })
 

@@ -44,6 +44,34 @@
 }
 .blog-post-content { width: min(100%, 44rem); margin-inline: auto; }
 .blog-post-content pre { overflow-x: auto; }
+.blog-post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: var(--line);
+  font: 1rem/1.4 var(--body);
+}
+.blog-post-nav a {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  justify-self: start;
+  text-decoration: none;
+}
+.blog-post-nav a[rel="next"] {
+  grid-column: 2;
+  justify-self: end;
+  flex-direction: row-reverse;
+  text-align: end;
+}
+.blog-post-nav a > [aria-hidden] { font-size: 1.5rem; }
+.blog-post-nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (hover: hover) {
+  .blog-post-nav a:not(:hover, :focus-visible) .blog-post-nav-title { opacity: 0; }
+}
 .page .about-crest { display: block; width: min(100%, 14rem); margin: 0 auto 2rem; }
 .character-studies { margin-top: 3rem; padding-top: 2rem; border-top: var(--line); }
 .character-studies h2 { margin: 0 0 1.5rem; font-size: clamp(1.5rem, 4vw, 2.25rem); }
