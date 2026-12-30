@@ -142,31 +142,40 @@ body:has(.entry-list) {
 .entry-card p { margin: 1rem 0 0; }
 .page .lost-windmill { display: block; width: min(100%, 12rem); margin: 2rem auto 0; }
 
-.site-nav, footer {
+footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.site-nav, .section-heading a, footer a {
+.site-header, .section-heading a, footer a {
   font: 600 .95rem var(--caps);
   letter-spacing: .07em;
   text-transform: uppercase;
 }
-.site-nav {
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   padding: .65rem 5%;
   border-bottom: 1px solid var(--nav-border);
-  gap: 2vw;
-  color: var(--gold);
+  background: var(--ink);
+  transition: transform .22s ease;
 }
-.site-nav a, .entries a, footer a { text-decoration: none; }
-.site-nav a { color: var(--ivory); }
-.site-nav a:hover, .site-nav .active, .site-nav .site-name { color: var(--gold); }
-.site-nav .site-name {
-  margin-right: auto;
+.site-header[data-hidden]:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+}
+.entries a, footer a { text-decoration: none; }
+.site-header .site-name {
   display: flex;
+  width: fit-content;
   align-items: center;
   gap: .8rem;
-  font: 600 1.75rem var(--display);
+  color: var(--gold);
+  font: 600 2rem var(--display);
+  text-decoration: none;
 }
 .crest {
   width: 3.65rem;
@@ -230,8 +239,12 @@ footer a { white-space: nowrap; }
 .theme-toggle:focus-visible { outline: 2px solid var(--gold); }
 
 @media (max-width: 700px) {
-  .site-nav { flex-wrap: wrap; font-size: clamp(.7rem, 3vw, .9rem); letter-spacing: .035em; padding: .65rem 4%; }
-  .site-nav .site-name { font-size: 4.4vw; gap: .4rem; }
+  .site-header { letter-spacing: .035em; padding: .65rem 4%; }
+  .site-header .site-name {
+    margin-inline: auto;
+    font-size: clamp(1rem, 4.4vw, 1.5rem);
+    gap: .4rem;
+  }
   .crest { width: 10vw; }
   .frontispiece .frontispiece-art { left: 15%; }
   .frontispiece-art::after { background: linear-gradient(90deg, #141c20, #141c20b3); }

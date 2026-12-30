@@ -2,6 +2,11 @@
 
 - Use Gatsby Link for internal routes and buttons for actions. Give controls
   visible labels and preserve keyboard focus indicators.
+- The site header shows the crest and site name as a single home link. Use a
+  larger name and left-align the link on desktop. Use a smaller name and center
+  the link at widths of 700px or less. The header slides out on downward scroll
+  and returns on upward scroll or keyboard focus. Respect reduced-motion
+  preferences.
 - Give each page a descriptive title and one main heading. Nest section
   headings in reading order.
 - Check navigation, long titles and footer wrapping on both sides of the

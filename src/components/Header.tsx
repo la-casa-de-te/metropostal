@@ -1,19 +1,41 @@
-import React from "react"
+import React, { useEffect, useState } from "react"
 import { Link } from "gatsby"
 import { useSiteTitle } from "./SiteHead"
 
 export default function Header() {
   const siteTitle = useSiteTitle()
+  const [hidden, setHidden] = useState(false)
+
+  useEffect(() => {
+    const scrollThreshold = 6
+    let previousY = Math.max(0, window.scrollY)
+
+    function handleScroll() {
+      const maxY = document.documentElement.scrollHeight - window.innerHeight
+      const y = Math.max(0, Math.min(window.scrollY, maxY))
+      const delta = y - previousY
+
+      if (y <= scrollThreshold) {
+        setHidden(false)
+      } else if (Math.abs(delta) >= scrollThreshold) {
+        setHidden(delta > 0)
+      } else {
+        return
+      }
+
+      previousY = y
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
   return (
-    <header>
-      <nav className="site-nav" aria-label="Main">
-        <Link className="site-name" to="/">
-          <span className="crest" aria-hidden="true" />
-          {siteTitle}
-        </Link>
-        <Link to="/blog/" activeClassName="active" partiallyActive>Blog</Link>
-        <Link to="/about/" activeClassName="active">About</Link>
-      </nav>
+    <header className="site-header" data-hidden={hidden || undefined}>
+      <Link className="site-name" to="/">
+        <span className="crest" aria-hidden="true" />
+        {siteTitle}
+      </Link>
     </header>
   )
 }

@@ -24,13 +24,16 @@ test("pages have a document language, one heading, and descriptive metadata", ()
   }
 })
 
-test("public navigation leads to the blog and About, and app routes are unpublished", () => {
+test("the site header links home and the blog and About remain accessible", () => {
   const home = read("index.html")
-  const nav = home.match(/<nav[^>]*aria-label="Main"[^>]*>(.*?)<\/nav>/)?.[1] ?? ""
-  assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), [
-    "/", "/blog/", "/about/",
-  ])
+  const header = home.match(/<header class="site-header">(.*?)<\/header>/)?.[1] ?? ""
+  assert.deepEqual([...header.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), ["/"])
+  assert.match(header, /class="crest"/)
   assert.match(home, /href="\/blog\/">All posts/)
+  assert.match(home, /<footer>.*href="\/about\/">About /)
+})
+
+test("app routes are unpublished", () => {
   for (const path of ["react-apps", "todo"]) {
     assert.equal(existsSync(`public/${path}/index.html`), false, path)
     assert.equal(existsSync(`public/page-data/${path}/page-data.json`), false, path)
